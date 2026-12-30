@@ -1,2 +1,5 @@
+*.html linguist-documentation
+branding/* linguist-documentation
 branding/** linguist-documentation
+docs/* linguist-documentation
 docs/** linguist-documentation
