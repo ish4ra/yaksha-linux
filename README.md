@@ -33,7 +33,7 @@ In Sri Lankan tradition, the *Yaksha* is a fierce and powerful spirit, carved in
 - **Yours to rebuild.** The whole system comes from readable scripts, from kernel configuration to bootable image.
 
 > [!NOTE]
-> Yaksha Linux is in early development. The brand identity is complete; the build scripts and the first ISO are not available yet. See the [roadmap](#development-roadmap).
+> Yaksha Linux is in early development. The brand identity and the kernel build are in place; the root filesystem, desktop and first ISO are not available yet. See the [roadmap](#development-roadmap).
 
 ---
 
@@ -119,7 +119,7 @@ The full specification, including the 16-color terminal palette, is in the [Desi
 
 | Layer | Technology |
 |---|---|
-| Kernel | Linux 6.18 LTS, built from mainline source |
+| Kernel | Linux 6.18 LTS, built from the stable kernel tree |
 | Userland | Minimal Debian, bootstrapped with `debootstrap` |
 | Memory | zRAM compressed swap |
 | Display and login | LightDM with XFCE4 and i3wm sessions |
@@ -132,6 +132,8 @@ The full specification, including the 16-color terminal palette, is in the [Desi
 
 ```text
 yaksha-linux/
+├── .github/workflows/
+│   └── build-kernel.yml                  # cloud kernel build
 ├── branding/
 │   ├── ascii/
 │   │   └── yaksha-ascii.txt              # fastfetch logo
@@ -148,19 +150,26 @@ yaksha-linux/
 │   ├── DESIGN_SYSTEM.md
 │   └── preview.html                      # local brand showcase
 ├── docs/
+│   ├── ARCHITECTURE.md                   # how the system is built and boots
 │   └── NAME_ARCHIVE.md
+├── kernel/
+│   └── yaksha.config                     # kernel configuration fragment
+├── scripts/
+│   ├── 00-setup-host.sh
+│   └── 01-build-kernel.sh
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
-Build scripts will join the tree as each phase lands.
+The remaining build scripts will join the tree as each phase lands. The [architecture document](./docs/ARCHITECTURE.md) describes the full pipeline.
 
 ---
 
 ## Build and Live-USB Quickstart
 
 > [!IMPORTANT]
-> This is the planned workflow. The scripts below arrive in Phases 1 to 4 and are not in the repository yet.
+> Steps 0 and 1 are available now and build the kernel. Steps 2 and 3 arrive in Phases 2 to 4, so there is no ISO to flash yet.
 
 ### 1. Build the ISO
 
@@ -168,10 +177,12 @@ The build is split into four scripts, run in order on an `x86_64` Debian or Ubun
 
 | Step | Script | Purpose |
 |:---:|---|---|
-| 0 | `00-setup-host.sh` | Install build dependencies and check the host |
-| 1 | `01-build-kernel.sh` | Fetch, configure and compile the `-yaksha` kernel |
+| 0 | [`00-setup-host.sh`](./scripts/00-setup-host.sh) | Install build dependencies and check the host |
+| 1 | [`01-build-kernel.sh`](./scripts/01-build-kernel.sh) | Fetch, configure and compile the `-yaksha` kernel |
 | 2 | `02-build-rootfs.sh` | Bootstrap Debian, then install and theme both desktops |
 | 3 | `03-build-iso.sh` | Compress the root filesystem and assemble the hybrid ISO |
+
+The kernel can also be built on GitHub Actions, without a Linux machine: open the **Actions** tab, choose **Build kernel** and run the workflow. The result is an artifact named `yaksha-kernel-x86_64`.
 
 ### 2. Flash it to a USB drive
 
@@ -193,7 +204,7 @@ Restart, open your firmware's boot menu, choose the USB drive, and pick **XFCE4*
 ## Development Roadmap
 
 - [x] **Phase 0: Identity.** Logos, banner, wallpapers, terminal art, design system
-- [ ] **Phase 1: Kernel.** Build host setup and the custom Linux 6.18 LTS `-yaksha` kernel
+- [x] **Phase 1: Kernel.** Build host setup and the custom Linux 6.18 LTS `-yaksha` kernel
 - [ ] **Phase 2: Root filesystem.** Minimal Debian base, zRAM, networking, audio, developer toolkit
 - [ ] **Phase 3: Desktop.** LightDM, themed XFCE4 and i3wm sessions, Rofi, Alacritty, fastfetch
 - [ ] **Phase 4: Live ISO.** Boot splash, SquashFS image, hybrid BIOS + UEFI ISO, first public release
@@ -202,7 +213,7 @@ Restart, open your firmware's boot menu, choose the USB drive, and pick **XFCE4*
 
 ## License
 
-Original Yaksha Linux scripts, configuration and documentation are intended for release under the **MIT License**. The Linux kernel is licensed under **GPLv2**, and any kernel patches here follow it. Bundled packages keep their own licenses. A `LICENSE` file will be added before the first release.
+Original Yaksha Linux scripts, configuration and documentation are released under the [**MIT License**](./LICENSE). The Linux kernel is licensed under **GPLv2**, and any kernel patches here follow it. Bundled packages keep their own licenses.
 
 Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries. Debian is a registered trademark owned by Software in the Public Interest, Inc. Yaksha Linux is an independent project and is not affiliated with or endorsed by either.
 

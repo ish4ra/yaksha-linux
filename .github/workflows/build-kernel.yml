@@ -1,0 +1,101 @@
+name: Build kernel
+
+run-name: Build kernel ${{ inputs.kernel_tag }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_tag:
+        description: Kernel release tag (no -rc tags)
+        required: false
+        default: v6.18.71
+        type: string
+      kernel_repo:
+        description: Repository with the tag (default is the stable tree)
+        required: false
+        default: https://github.com/gregkh/linux
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-kernel-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: x86_64
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      KERNEL_TAG: ${{ inputs.kernel_tag }}
+      KERNEL_REPO: ${{ inputs.kernel_repo }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Free disk space
+        run: |
+          echo "Before:"; df -h /
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/ghc \
+            /usr/local/.ghcup \
+            /usr/share/swift \
+            /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force >/dev/null || true
+          echo "After:"; df -h /
+
+      - name: Install build dependencies
+        run: ./scripts/00-setup-host.sh
+
+      - name: Build the kernel
+        run: ./scripts/01-build-kernel.sh
+
+      - name: Verify the output
+        working-directory: build/kernel
+        run: |
+          sha256sum --check SHA256SUMS
+
+          release=$(cat kernel.release)
+          if [[ "$release" != *-yaksha* ]]; then
+            echo "::error::kernel.release is '$release', expected it to contain -yaksha"
+            exit 1
+          fi
+
+          image=$(file --brief bzImage)
+          echo "$image"
+          if [[ "$image" != *"boot executable"*"bzImage"* || "$image" != *"$release"* ]]; then
+            echo "::error::bzImage is not a bootable x86 kernel for $release"
+            exit 1
+          fi
+
+          tar -tf modules.tar.zst > "$RUNNER_TEMP/modules.txt"
+          grep -qx "usr/lib/modules/$release/modules.dep" "$RUNNER_TEMP/modules.txt"
+          modules=$(grep -c '\.ko$' "$RUNNER_TEMP/modules.txt")
+
+          {
+            echo "### Kernel $release"
+            echo
+            echo "| Item | Value |"
+            echo "|---|---|"
+            echo "| Source | \`$KERNEL_REPO\` at \`$KERNEL_TAG\` |"
+            echo "| bzImage | $(du -h bzImage | cut -f1) |"
+            echo "| modules.tar.zst | $(du -h modules.tar.zst | cut -f1), $modules modules |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the kernel
+        uses: actions/upload-artifact@v7
+        with:
+          name: yaksha-kernel-x86_64
+          path: build/kernel/
+          if-no-files-found: error
+          # bzImage and the module archive are already compressed.
+          compression-level: 0
+          retention-days: 90
