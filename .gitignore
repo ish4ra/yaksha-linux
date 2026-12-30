@@ -1,0 +1,20 @@
+# Build output
+build/
+*.iso
+*.img
+*.log
+
+# Local tooling
+.claude/
+.antigravity/
+.agent/
+CLAUDE.md
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db

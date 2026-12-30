@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t d">
+  <title id="t">Yaksha Linux crest</title>
+  <desc id="d">Hexagonal shield enclosing gold Yaksha eyes beneath a tiered crown.</desc>
+  <defs>
+    <linearGradient id="c-ember" x1="256" y1="62" x2="256" y2="478" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF2A54"/>
+      <stop offset="1" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="c-gold" x1="256" y1="34" x2="256" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5C451"/>
+      <stop offset="1" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <path fill="#111118" d="M256 6L478 126L478 330L256 506L34 330L34 126Z"/>
+  <path fill="url(#c-ember)" d="M310 62L456 140L456 226L432 212L432 154L298 82ZM214 82L80 154L80 212L56 226L56 140L202 62ZM456 250L456 319L256 478L56 319L56 250L80 236L80 308L256 448L432 308L432 236ZM302 140L330 112L356 164L302 184ZM210 184L156 164L182 112L210 140ZM264 276L264 234L336 194L418 170L418 206L344 232ZM168 232L94 206L94 170L176 194L248 234L248 276ZM372 328L340 392L292 424L310 376ZM202 376L220 424L172 392L140 328Z"/>
+  <path fill="url(#c-gold)" d="M256 34L286 108L256 196L226 108ZM286 296L342 254L416 228L398 284L350 314L306 310ZM206 310L162 314L114 284L96 228L170 254L226 296ZM256 352L273 386L256 422L239 386Z"/>
+  <path fill="#09090D" d="M358 254L375 276L358 298L341 276ZM171 276L154 298L137 276L154 254Z"/>
+</svg>

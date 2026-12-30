@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t d">
+  <title id="t">Yaksha Linux Y monogram</title>
+  <desc id="d">Angular letter Y whose arms end in horns, with a gold ember diamond held in the fork.</desc>
+  <defs>
+    <linearGradient id="y-ember" x1="256" y1="14" x2="256" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF2A54"/>
+      <stop offset="1" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="y-gold" x1="256" y1="104" x2="256" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5C451"/>
+      <stop offset="1" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <path fill="#8E1230" d="M268 258L366 150L414 96L442 14L494 96L478 150L356 300L356 396L268 496ZM244 496L156 396L156 300L34 150L18 96L70 14L98 96L146 150L244 258Z"/>
+  <path fill="url(#y-ember)" d="M268 258L366 150L414 96L442 14L452 104L396 176L312 276L312 440L268 496ZM244 496L200 440L200 276L116 176L60 104L70 14L98 96L146 150L244 258Z"/>
+  <path fill="url(#y-gold)" d="M256 104L300 164L256 224L212 164Z"/>
+</svg>
