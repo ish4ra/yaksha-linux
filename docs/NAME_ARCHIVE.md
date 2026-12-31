@@ -62,3 +62,30 @@ Nothing here has been checked for trademarks, existing projects or domain availa
 - Monolith OS
 - Sovereign OS
 - Obsidian Linux
+
+## Reserved Edition Codename Backups
+
+Runner-up codenames for the [Yaksha Linux editions](./EDITIONS.md), kept for future editions and releases. The chosen six are Agni, Asura, Gara, Naga, Vidyut and Maya.
+
+- Vesamuni
+- Suniyam
+- Alavaka
+- Purnaka
+- Kuweni
+- Gini
+- Kalu
+- Kala
+- Shunya
+- Gurulu
+- Vajra
+- Astra
+- Rahu
+- Yantra
+- Mantra
+- Anu
+- Prana
+- Mahasona
+- Riri
+- Kavacha
+- Bahirawa
+- Oddisa

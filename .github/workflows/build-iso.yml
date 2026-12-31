@@ -32,6 +32,7 @@ jobs:
       contents: read
       actions: read # Download the kernel from another workflow run
     outputs:
+      name: ${{ steps.tools.outputs.name }}
       version: ${{ steps.tools.outputs.version }}
       kernel: ${{ steps.kernel.outputs.release }}
 
@@ -62,7 +63,10 @@ jobs:
           ./build/bin/yaksha-ctl status
 
           . configs/system/os-release
-          echo "version=$VERSION_ID" >> "$GITHUB_OUTPUT"
+          {
+            echo "name=$PRETTY_NAME"
+            echo "version=$VERSION_ID"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Free disk space
         run: |
@@ -157,12 +161,12 @@ jobs:
 
       - name: Write the summary
         env:
-          VERSION: ${{ steps.tools.outputs.version }}
+          RELEASE_NAME: ${{ steps.tools.outputs.name }}
           KERNEL: ${{ steps.kernel.outputs.release }}
           KERNEL_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ steps.kernel.outputs.run_id }}
         run: |
           {
-            echo "### Yaksha Linux $VERSION"
+            echo "### $RELEASE_NAME"
             echo
             echo "| Item | Value |"
             echo "|---|---|"
@@ -194,6 +198,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          RELEASE_NAME: ${{ needs.build.outputs.name }}
           VERSION: ${{ needs.build.outputs.version }}
           KERNEL: ${{ needs.build.outputs.kernel }}
         run: |
@@ -209,7 +214,9 @@ jobs:
           tag="v$VERSION-pre.$GITHUB_RUN_NUMBER"
           source="https://github.com/$GH_REPO/blob/$GITHUB_SHA"
           cat > ../notes.md <<EOF
-          Live system for 64-bit PCs with BIOS or UEFI. This is a test build, not a stable release.
+          **$RELEASE_NAME** is the flagship of the [Yaksha Linux editions]($source/docs/EDITIONS.md): a daily workstation with XFCE4 and i3wm on Debian Stable.
+
+          This is a live system for 64-bit PCs with BIOS or UEFI. It is a pre-release for testing (build $GITHUB_RUN_NUMBER), not a stable release.
 
           - **Write it to a USB drive** with Rufus (choose "DD Image" when it asks), balenaEtcher or Ventoy.
           - **Turn Secure Boot off** in the firmware settings, because the kernel is not signed.
@@ -221,5 +228,5 @@ jobs:
 
           gh release create "$tag" yaksha-linux-x86_64.iso SHA256SUMS \
             --prerelease --target "$GITHUB_SHA" \
-            --title "Yaksha Linux $VERSION (pre-release $GITHUB_RUN_NUMBER)" \
+            --title "$RELEASE_NAME" \
             --notes-file ../notes.md

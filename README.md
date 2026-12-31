@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="#the-three-pillars">Pillars</a> ·
+  <a href="#yaksha-editions">Editions</a> ·
   <a href="#design--blade-identity">Design</a> ·
   <a href="#terminal-showcase">Terminal</a> ·
   <a href="#system-architecture">Architecture</a> ·
@@ -53,6 +54,23 @@ In Sri Lankan tradition, the *Yaksha* is a fierce and powerful spirit, carved in
 | **Best for** | Everyday desktop use | Keyboard-driven development |
 | **Windows** | Floating | Tiling |
 | **Shared** | Launcher, quick settings, power screen, terminal, icons, wallpaper | The same |
+
+---
+
+## Yaksha Editions
+
+One family, six editions. Each pairs its own colors with the Linux base that suits its purpose. **Agni** is the flagship, and the one that this repository builds today.
+
+| Edition&nbsp;&&nbsp;Signature&nbsp;Color | Base | Best for | Status |
+|---|---|---|:---:|
+| [**Agni**](./docs/EDITIONS.md#agni)<br>![Crimson and Gold](https://img.shields.io/badge/Crimson-Gold-D4AF37?style=flat-square&labelColor=E11D48) | **Debian 13 Stable** | **Everyday work that has to be reliable.** A calm XFCE4 desktop or i3wm tiling, on a long-term support kernel. | **Active&nbsp;—&nbsp;v0.1.0** |
+| [**Asura**](./docs/EDITIONS.md#asura)<br>![Pitch Black and Ash Silver](https://img.shields.io/badge/Pitch%20Black-Ash%20Silver-B2B6BC?style=flat-square&labelColor=000000) | **Kali Rolling** | **Security professionals and researchers.** Auditing, network diagnostics and digital forensics on a light desktop. | Planned |
+| [**Gara**](./docs/EDITIONS.md#gara)<br>![Obsidian and Ice White](https://img.shields.io/badge/Obsidian-Ice%20White-E8F1F8?style=flat-square&labelColor=09090D) | **Hardened Minimal Debian** | **People who need privacy.** Runs only in RAM, sends traffic through Tor and is designed to leave no trace. | Planned |
+| [**Naga**](./docs/EDITIONS.md#naga)<br>![Toxic Green and Venom Black](https://img.shields.io/badge/Toxic%20Green-Venom%20Black-0A0F0A?style=flat-square&labelColor=3F8F12) | **Ubuntu&nbsp;26.04&nbsp;LTS**<br>Zero-Snap + Distrobox | **Developers and AI builders.** Containers, Neovim and local AI with CUDA, ready to code from the first boot. | Planned |
+| [**Vidyut**](./docs/EDITIONS.md#vidyut)<br>![Electric Blue and Lightning Cyan](https://img.shields.io/badge/Electric%20Blue-Lightning%20Cyan-67E8F9?style=flat-square&labelColor=1793D1) | **Arch Linux** | **Gamers and power users.** The newest kernel and packages, tuned for speed, with `pacman` and the AUR. | Planned |
+| [**Maya**](./docs/EDITIONS.md#maya)<br>![Phantom Purple and Deep Void](https://img.shields.io/badge/Phantom%20Purple-Deep%20Void-120A1F?style=flat-square&labelColor=5B21B6) | **Void Linux**<br>`glibc` + `runit` | **Older hardware and minimalists.** A featherweight desktop without systemd that still runs everyday apps. | Planned |
+
+Kernels, tools and technical details are in [**Yaksha Linux Editions**](./docs/EDITIONS.md).
 
 ---
 
@@ -112,7 +130,7 @@ The full specification, including the 16-color terminal palette, is in the [Desi
 
 Two native tools, written in C11 with no dependencies. They read `/proc`, `/sys` and `os-release` directly and never start another program.
 
-**`yaksha-fetch`** greets you in every new terminal. This is its output from a real cloud boot of the ISO:
+**`yaksha-fetch`** greets you in every new terminal. The values are from a real cloud boot of the ISO:
 
 ```text
 ~ › yaksha-fetch
@@ -123,7 +141,7 @@ Two native tools, written in C11 with no dependencies. They read `/proc`, `/sys`
   `######b,  ###. \##/ ,###  .d######'
    `########b.`##  \/  ##',d########'    yaksha@yaksha
     `Y##########b,    .d##########P'     -------------
-  .   `"Y#########b.,d#########P"'   ,   OS      Yaksha Linux (Obsidian Forge)
+  .   `"Y#########b.,d#########P"'   ,   OS      Yaksha Linux 0.1.0 (Agni)
   `#b,    `""Y#####||#####P""'    .d#'   Kernel  6.18.71-yaksha x86_64
    `###, ####b,.`Y#||#P',.d#### .###'    Uptime  7 secs
     Y###, Y#  ###b,  .d###  #P .###P     CPU     Intel Xeon 6973P-C (2C/2T)
@@ -143,7 +161,7 @@ Two native tools, written in C11 with no dependencies. They read `/proc`, `/sys`
 ```text
 ~ › yaksha-ctl status
 
-Yaksha Linux 0.1.0 (Obsidian Forge)
+Yaksha Linux 0.1.0 (Agni)
   Kernel      6.18.71-yaksha x86_64
   Mode        Live. Changes are lost at shutdown
   Uptime      47 mins
@@ -294,6 +312,7 @@ yaksha-linux/
 ├── docs/
 │   ├── archive/                          # earlier README and banners
 │   ├── ARCHITECTURE.md                   # how the system is built and boots
+│   ├── EDITIONS.md                       # the six editions and their status
 │   └── NAME_ARCHIVE.md
 ├── kernel/
 │   └── yaksha.config                     # kernel configuration fragment
@@ -322,7 +341,8 @@ yaksha-linux/
 | **1. Kernel** | Build host setup and the custom `6.18.71-yaksha` kernel, built in the cloud | ✅ Done |
 | **2. Native system** | Minimal Debian base, zRAM, networking, audio, developer toolkit, `yaksha-fetch` and `yaksha-ctl` in C | 🧪 In testing |
 | **3. Blade desktop and ISO** | LightDM, XFCE4 and i3wm in the Blade look, `Yaksha-Icons`, hybrid BIOS + UEFI Live-USB image | 🧪 In testing |
-| **4. Themes and polish** | Release codenames, each with its own theme. Boot splash and the first public release | Planned |
+| **4. Themes and polish** | Boot splash and the first public release, `0.1.0 (Agni)` | Planned |
+| **5. Editions** | Asura, Gara, Naga, Vidyut and Maya, each with its own theme. See [Editions](./docs/EDITIONS.md) | Planned |
 
 ---
 

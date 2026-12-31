@@ -1,6 +1,6 @@
 # Yaksha Linux Design System
 
-**Codename: Obsidian Forge.** This document is the source of truth for every Yaksha surface: boot menu, login screen, desktop, terminal and web.
+**Design language: Obsidian Forge.** This document is the source of truth for every Yaksha surface: boot menu, login screen, desktop, terminal and web.
 
 Three rules decide most questions:
 

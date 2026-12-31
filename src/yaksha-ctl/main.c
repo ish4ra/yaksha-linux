@@ -46,7 +46,7 @@ static void print_field(const char *label, const char *format, ...)
     putchar('\n');
 }
 
-/* "Yaksha Linux 0.1.0 (Obsidian Forge)" */
+/* "Yaksha Linux 0.1.0 (Agni)" */
 static void print_os_heading(void)
 {
     char name[64];

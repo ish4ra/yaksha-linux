@@ -302,7 +302,7 @@ gh workflow run build-iso.yml
 | Input | Default | Notes |
 |---|---|---|
 | `kernel_run_id` | Latest successful kernel build on `main` | The number in the address of a kernel run |
-| `publish_release` | `false` | Publishes the ISO as the pre-release `v<version>-pre.<run number>`. The version comes from `configs/system/os-release` |
+| `publish_release` | `false` | Publishes the ISO as the pre-release `v<version>-pre.<run number>`. Its title and version come from `configs/system/os-release` |
 
 The logs and screenshots of the boot tests are in the artifact `yaksha-boot-test`, also when a test fails. The job that publishes a release is separate, and the only one that may write to the repository.
 
@@ -327,6 +327,7 @@ yaksha-linux/
 ├── docs/
 │   ├── archive/               # earlier README and banners
 │   ├── ARCHITECTURE.md
+│   ├── EDITIONS.md
 │   └── NAME_ARCHIVE.md
 ├── kernel/
 │   └── yaksha.config          # kernel configuration fragment
