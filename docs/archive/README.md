@@ -13,12 +13,12 @@ Earlier versions of the README and its banner. Nothing here goes into the ISO.
 | [Banner v5](./yaksha-github-banner.v5.svg) | Single 1s and 0s that drop at random places behind the words |
 | [Banner v6](./yaksha-github-banner.v6.svg) | Short groups of smaller 1s and 0s behind the words |
 
-The current banner is v4 with its edges cut off cleanly.
+The current banner, `branding/banners/yaksha-banner-live.svg`, is v4 with its edges cut off cleanly.
 
 To bring one back, copy it over the current banner from the top folder of the repository:
 
 ```bash
-cp docs/archive/yaksha-github-banner.v1.svg branding/banners/yaksha-github-banner.svg
+cp docs/archive/yaksha-github-banner.v1.svg branding/banners/yaksha-banner-live.svg
 ```
 
 Earlier desktop looks are in [`branding/archive/`](../../branding/archive/README.md).
