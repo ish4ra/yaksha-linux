@@ -1,0 +1,9 @@
+/* Yaksha Linux: quick settings, below the right end of the bar */
+@import "yaksha"
+
+window       { width: 340px; location: northeast; anchor: northeast; x-offset: -28px; y-offset: 54px; }
+mainbox      { children: [ listview ]; padding: 8px 0; }
+listview     { lines: 12; }
+element      { padding: 12px 20px; spacing: 16px; }
+element-icon { size: 20px; }
+element-text { font: "Inter 11"; }

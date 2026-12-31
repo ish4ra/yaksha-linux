@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Quick settings
+Comment=Network, sound, displays and power (Super + Q)
+Exec=yaksha-menu quick
+Icon=org.xfce.settings.manager

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Yaksha Linux: XFCE session -->
+<channel name="xfce4-session" version="1.0">
+  <property name="general" type="empty">
+    <!-- Always start with a clean desktop. -->
+    <property name="SaveOnExit" type="bool" value="false"/>
+    <!-- LightDM asks for the password, so no separate screen locker is needed. -->
+    <property name="LockCommand" type="string" value="dm-tool lock"/>
+  </property>
+</channel>

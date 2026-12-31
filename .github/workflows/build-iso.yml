@@ -1,0 +1,225 @@
+name: Build ISO
+
+run-name: Build ISO${{ inputs.publish_release && ' and publish a pre-release' || '' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_run_id:
+        description: Run ID of "Build kernel" (empty means the latest successful run on main)
+        required: false
+        default: ''
+        type: string
+      publish_release:
+        description: Publish the ISO as a pre-release
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-iso-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: x86_64
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read # Download the kernel from another workflow run
+    outputs:
+      version: ${{ steps.tools.outputs.version }}
+      kernel: ${{ steps.kernel.outputs.release }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Finds mistakes in seconds, before the long steps below.
+      - name: Check the scripts and build the C tools
+        id: tools
+        run: |
+          for script in scripts/*.sh configs/system/yaksha-banner.sh configs/system/yaksha-menu; do
+            bash -n "$script"
+          done
+          shellcheck --severity=warning scripts/*.sh configs/system/yaksha-menu
+          python3 - <<'PY'
+          import ast, pathlib, xml.etree.ElementTree as xml
+          ast.parse(pathlib.Path("configs/system/yaksha-terminal-icon").read_text())
+          icons = list(pathlib.Path("branding/icons/Yaksha-Icons").rglob("*.svg"))
+          for icon in icons:
+              xml.parse(icon)  # Also fails if a link is broken.
+          print(len(icons), "icons")
+          PY
+          make
+          ./build/bin/yaksha-fetch
+          ./build/bin/yaksha-ctl status
+
+          . configs/system/os-release
+          echo "version=$VERSION_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Free disk space
+        run: |
+          echo "Before:"; df -h /
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/ghc \
+            /usr/local/.ghcup \
+            /usr/share/swift \
+            /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force >/dev/null || true
+          echo "After:"; df -h /
+
+      - name: Install build dependencies
+        run: ./scripts/00-setup-host.sh
+
+      - name: Download the kernel
+        id: kernel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KERNEL_RUN_ID: ${{ inputs.kernel_run_id }}
+        run: |
+          if [[ -z "$KERNEL_RUN_ID" ]]; then
+            KERNEL_RUN_ID=$(gh run list --workflow build-kernel.yml --branch main --status success \
+              --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          fi
+          if [[ ! "$KERNEL_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::No run of the 'Build kernel' workflow to use (kernel_run_id: '$KERNEL_RUN_ID')"
+            exit 1
+          fi
+
+          rm -rf build/kernel
+          if ! gh run download "$KERNEL_RUN_ID" --name yaksha-kernel-x86_64 --dir build/kernel; then
+            echo "::error::Run $KERNEL_RUN_ID has no yaksha-kernel-x86_64 artifact, or it has expired. Run 'Build kernel' again."
+            exit 1
+          fi
+
+          release=$(cat build/kernel/kernel.release)
+          echo "Kernel $release from run $KERNEL_RUN_ID"
+          {
+            echo "release=$release"
+            echo "run_id=$KERNEL_RUN_ID"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Build the root filesystem
+        env:
+          BUILD_ID: ${{ github.run_number }}
+        run: sudo env BUILD_ID="$BUILD_ID" ./scripts/02-build-rootfs.sh
+
+      - name: Build the ISO
+        run: ./scripts/03-build-iso.sh
+
+      # Hardware virtualization makes a boot take seconds instead of minutes.
+      - name: Allow the use of KVM
+        run: sudo chmod 0666 /dev/kvm || echo "::warning::No KVM on this runner. The boot tests will be slow."
+
+      - name: "Boot test: BIOS, USB drive"
+        run: ./scripts/04-test-iso.sh bios usb live
+
+      - name: "Boot test: UEFI, USB drive"
+        run: ./scripts/04-test-iso.sh uefi usb live
+
+      - name: "Boot test: BIOS, DVD, copy to RAM"
+        run: ./scripts/04-test-iso.sh bios dvd toram
+
+      - name: "Boot test: UEFI, DVD, safe graphics"
+        run: ./scripts/04-test-iso.sh uefi dvd safe
+
+      # Also after a failed test, when these files are needed most.
+      - name: Upload the boot logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: yaksha-boot-test
+          path: build/boot-test/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload the ISO
+        uses: actions/upload-artifact@v7
+        with:
+          name: yaksha-linux-iso-x86_64
+          path: |
+            build/yaksha-linux-x86_64.iso
+            build/SHA256SUMS
+          if-no-files-found: error
+          # The root filesystem in the ISO is already compressed.
+          compression-level: 0
+          retention-days: 30
+
+      - name: Write the summary
+        env:
+          VERSION: ${{ steps.tools.outputs.version }}
+          KERNEL: ${{ steps.kernel.outputs.release }}
+          KERNEL_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ steps.kernel.outputs.run_id }}
+        run: |
+          {
+            echo "### Yaksha Linux $VERSION"
+            echo
+            echo "| Item | Value |"
+            echo "|---|---|"
+            echo "| Kernel | \`$KERNEL\` from [this run]($KERNEL_RUN) |"
+            echo "| ISO | $(du -h build/yaksha-linux-x86_64.iso | cut -f1), $(wc -l < build/iso-staging/live/filesystem.packages) packages |"
+            echo "| SHA-256 | \`$(cut -d ' ' -f 1 build/SHA256SUMS)\` |"
+            echo "| Boot tests | BIOS and UEFI, USB and DVD, all three menu entries |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # The only job that may write to the repository, and only when asked to.
+  release:
+    name: Pre-release
+    needs: build
+    if: inputs.publish_release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download the ISO
+        uses: actions/download-artifact@v8
+        with:
+          name: yaksha-linux-iso-x86_64
+          path: iso
+
+      - name: Publish the pre-release
+        working-directory: iso
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+          KERNEL: ${{ needs.build.outputs.kernel }}
+        run: |
+          sha256sum --check SHA256SUMS
+
+          # GitHub does not accept release files of 2 GiB or more.
+          size=$(stat -c %s yaksha-linux-x86_64.iso)
+          if (( size >= 2 * 1024 * 1024 * 1024 )); then
+            echo "::error::The ISO has $size bytes, but GitHub releases only accept files below 2 GiB"
+            exit 1
+          fi
+
+          tag="v$VERSION-pre.$GITHUB_RUN_NUMBER"
+          source="https://github.com/$GH_REPO/blob/$GITHUB_SHA"
+          cat > ../notes.md <<EOF
+          Live system for 64-bit PCs with BIOS or UEFI. This is a test build, not a stable release.
+
+          - **Write it to a USB drive** with Rufus (choose "DD Image" when it asks), balenaEtcher or Ventoy.
+          - **Turn Secure Boot off** in the firmware settings, because the kernel is not signed.
+          - **Log in** as \`yaksha\` with the password \`yaksha\`. The session menu at the top right has XFCE4 and i3wm.
+          - **Check the download** with \`sha256sum --check SHA256SUMS\`.
+
+          Kernel \`$KERNEL\` is built from the upstream tag \`v${KERNEL%-yaksha}\` with [this configuration]($source/kernel/yaksha.config). All other packages come from Debian 13.
+          EOF
+
+          gh release create "$tag" yaksha-linux-x86_64.iso SHA256SUMS \
+            --prerelease --target "$GITHUB_SHA" \
+            --title "Yaksha Linux $VERSION (pre-release $GITHUB_RUN_NUMBER)" \
+            --notes-file ../notes.md

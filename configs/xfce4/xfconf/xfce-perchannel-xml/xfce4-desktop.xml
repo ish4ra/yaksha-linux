@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Yaksha Linux: XFCE desktop
+
+  XFCE stores the wallpaper for each monitor by name, and the names are not
+  known in advance. scripts/02-build-rootfs.sh therefore replaces the image that
+  XFCE shows on every monitor without a setting of its own.
+-->
+<channel name="xfce4-desktop" version="1.0">
+  <property name="desktop-icons" type="empty">
+    <!-- 0: no icons. Drives and trash are in the file manager. -->
+    <property name="style" type="int" value="0"/>
+  </property>
+</channel>

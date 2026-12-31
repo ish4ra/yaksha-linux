@@ -1,0 +1,4 @@
+/* Yaksha Linux: programs and open windows, in the upper middle of the screen */
+@import "yaksha"
+
+window { location: north; anchor: north; y-offset: 18%; }

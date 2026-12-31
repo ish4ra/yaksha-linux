@@ -1,0 +1,65 @@
+/*
+ * Yaksha Linux: the look of every Rofi window
+ * launcher.rasi, panel.rasi and power.rasi only change size and position.
+ */
+* {
+    bg:       #0D0D12F5;
+    raised:   #1C1C24;
+    line:     #26262F;
+    fg:       #C3CAD6;
+    bright:   #FFFFFF;
+    muted:    #7A8494;
+    accent:   #FF2A54;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "Inter 12";
+}
+
+window {
+    width:            800px;
+    border:           1px;
+    border-color:     @line;
+    border-radius:    4px;
+    background-color: @bg;
+}
+
+mainbox  { spacing: 0; children: [ inputbar, message, listview ]; }
+
+inputbar {
+    children:     [ icon-search, entry ];
+    spacing:      20px;
+    padding:      24px 30px;
+    border:       0 0 1px;
+    border-color: @line;
+}
+
+icon-search { expand: false; filename: "edit-find"; size: 28px; vertical-align: 0.5; }
+
+entry {
+    font:              "Inter Light 19";
+    text-color:        @bright;
+    cursor-color:      @accent;
+    cursor-width:      2px;
+    placeholder:       "Search";
+    placeholder-color: @muted;
+    vertical-align:    0.5;
+}
+
+message  { padding: 14px 30px; border: 0 0 1px; border-color: @line; }
+textbox  { text-color: @muted; }
+
+listview {
+    spacing:      0;
+    lines:        6;
+    columns:      1;
+    scrollbar:    false;
+    fixed-height: false;
+}
+
+element              { padding: 18px 28px; spacing: 22px; border: 0 0 0 2px; border-color: transparent; cursor: pointer; }
+element-icon         { size: 24px; vertical-align: 0.5; cursor: inherit; }
+element-text         { text-color: inherit; vertical-align: 0.5; highlight: none; cursor: inherit; }
+element normal.urgent, element alternate.urgent, element selected.urgent { text-color: @accent; }
+element normal.active, element alternate.active { text-color: @fg; }
+element selected     { background-color: @raised; border-color: @accent; text-color: @bright; }

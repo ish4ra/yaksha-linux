@@ -1,0 +1,9 @@
+/* Yaksha Linux: lock, log out, suspend, restart and shut down, side by side */
+@import "yaksha"
+
+window       { location: center; anchor: center; }
+mainbox      { children: [ listview ]; }
+listview     { lines: 1; columns: 5; }
+element      { orientation: vertical; padding: 38px 0 32px; spacing: 20px; border: 0 0 2px; }
+element-icon { size: 34px; horizontal-align: 0.5; }
+element-text { font: "Inter 11"; horizontal-align: 0.5; }

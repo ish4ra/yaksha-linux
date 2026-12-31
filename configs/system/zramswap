@@ -1,0 +1,5 @@
+# Yaksha Linux: compressed swap in RAM, read by zramswap.service.
+# zstd packs memory about 3:1, so a device of half the RAM costs far less.
+ALGO=zstd
+PERCENT=50
+PRIORITY=100

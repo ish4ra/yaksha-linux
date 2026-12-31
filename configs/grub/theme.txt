@@ -1,0 +1,63 @@
+# Yaksha Linux: GRUB theme, with the look of the desktop
+#
+# scripts/03-build-iso.sh makes the files that this theme uses:
+#   splash.png      Blade wallpaper with the white mask in the upper third
+#   menu_*.png      dark panel around the entries
+#   select_*.png    raised row with a crimson edge behind the selected entry
+#   track_c.png     line of the countdown
+#   progress_c.png  part of that line that has passed
+#   *.pf2           Inter in the GRUB font format
+
+title-text: ""
+desktop-color: "#050508"
+desktop-image: "splash.png"
+desktop-image-scale-method: "fitheight"
+terminal-font: "Inter Regular 16"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
++ boot_menu {
+    left = 50%-320
+    top = 46%
+    width = 640
+    height = 184
+    menu_pixmap_style = "menu_*.png"
+    item_font = "Inter Regular 20"
+    item_color = "#C3CAD6"
+    selected_item_color = "#FFFFFF"
+    selected_item_pixmap_style = "select_*.png"
+    item_height = 56
+    item_spacing = 0
+    item_padding = 8
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 0
+    scrollbar = false
+}
+
+# A 2 px line that turns crimson during the countdown. GRUB makes this component at
+# least 28 px high, so the images are transparent above and below the line.
++ progress_bar {
+    id = "__timeout__"
+    left = 50%-320
+    top = 46%+196
+    width = 640
+    height = 28
+    text = ""
+    font = "Inter Regular 16"
+    bar_style = "track_*.png"
+    highlight_style = "progress_*.png"
+}
+
++ label {
+    left = 0
+    top = 100%-60
+    width = 100%
+    align = "center"
+    font = "Inter Regular 16"
+    color = "#7A8494"
+    text = "Enter: start    E: edit    C: command line    Live login: yaksha / yaksha"
+}

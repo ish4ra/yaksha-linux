@@ -1,0 +1,81 @@
+#!/usr/bin/python3 -IS
+"""Yaksha Linux: Alacritty windows with the terminal icon of the icon theme
+
+Alacritty gives its windows a built-in icon, and has no setting for it. This
+replaces it in title bars, in the window list and in Alt + Tab. It starts with
+the desktop, and ends with the screen.
+"""
+
+import ctypes
+import sys
+from ctypes import POINTER, byref, c_int, c_long, c_ubyte, c_ulong, c_void_p
+
+ICON = b"/usr/share/icons/Yaksha-Icons/apps/utilities-terminal.svg"
+SIZES = (16, 32, 48)
+
+# Constants from the headers of Xlib
+XA_CARDINAL, XA_STRING, XA_WINDOW, XA_WM_CLASS = map(c_ulong, (6, 31, 33, 67))
+PROPERTY_CHANGE_MASK = c_long(1 << 22)
+
+x11 = ctypes.CDLL("libX11.so.6")
+x11.XOpenDisplay.restype = c_void_p
+x11.XDefaultRootWindow.restype = c_ulong
+x11.XInternAtom.restype = c_ulong
+
+pixbuf = ctypes.CDLL("libgdk_pixbuf-2.0.so.0")
+pixbuf.gdk_pixbuf_new_from_file_at_size.restype = c_void_p
+pixbuf.gdk_pixbuf_get_pixels.restype = POINTER(c_ubyte)
+
+
+def load_icon():
+    """Return width, height and ARGB pixels of every size, one after the other."""
+    values = []
+    for size in SIZES:
+        image = c_void_p(pixbuf.gdk_pixbuf_new_from_file_at_size(ICON, size, size, None))
+        if not image:
+            sys.exit(f"cannot read {ICON.decode()}")
+        pixels = pixbuf.gdk_pixbuf_get_pixels(image)
+        stride = pixbuf.gdk_pixbuf_get_rowstride(image)
+        values += (size, size)
+        for start in range(0, size * stride, stride):
+            for i in range(start, start + size * 4, 4):
+                red, green, blue, alpha = pixels[i:i + 4]
+                values.append(alpha << 24 | red << 16 | green << 8 | blue)
+    return (c_ulong * len(values))(*values)
+
+
+def read_property(window, name, kind, pointer):
+    """Return the values of a window property. A window that is gone has none."""
+    count, data = c_ulong(), pointer()
+    x11.XGetWindowProperty(
+        display, c_ulong(window), name, c_long(0), c_long(65536), 0, kind,
+        byref(c_ulong()), byref(c_int()), byref(count), byref(c_ulong()), byref(data))
+    values = data[:count.value]
+    if data:
+        x11.XFree(data)
+    return values
+
+
+icon = load_icon()
+display = c_void_p(x11.XOpenDisplay(None))
+if not display:
+    sys.exit("cannot open the display")
+
+# Windows can close at any time. Without this, Xlib would end the program then.
+ignore_error = ctypes.CFUNCTYPE(c_int, c_void_p, c_void_p)(lambda *_: 0)
+x11.XSetErrorHandler(ignore_error)
+
+root = x11.XDefaultRootWindow(display)
+window_list = c_ulong(x11.XInternAtom(display, b"_NET_CLIENT_LIST", 0))
+window_icon = c_ulong(x11.XInternAtom(display, b"_NET_WM_ICON", 0))
+x11.XSelectInput(display, c_ulong(root), PROPERTY_CHANGE_MASK)
+
+event = (c_long * 24)()
+known = set()
+while True:
+    windows = set(read_property(root, window_list, XA_WINDOW, POINTER(c_ulong)))
+    for window in windows - known:
+        if b"Alacritty" in bytes(read_property(window, XA_WM_CLASS, XA_STRING, POINTER(c_ubyte))):
+            x11.XChangeProperty(display, c_ulong(window), window_icon, XA_CARDINAL, 32, 0, icon, len(icon))
+    known = windows
+    x11.XNextEvent(display, event)

@@ -1,0 +1,98 @@
+/* Yaksha Obsidian: XFCE panel, desktop and window switcher */
+
+.xfce4-panel.background, .xfce4-panel.background:backdrop {
+    background-color: transparent;
+    color: @text_secondary;
+}
+
+.xfce4-panel button, .xfce4-panel button:backdrop {
+    border-style: none;
+    border-radius: 4px;
+    background: none;
+    color: @text_secondary;
+}
+
+.xfce4-panel.background button:hover, .xfce4-panel.background button:hover:backdrop,
+.xfce4-panel.background button:checked, .xfce4-panel.background button:checked:backdrop,
+.xfce4-panel.background button:active {
+    background: none;
+    box-shadow: none;
+    color: #FFFFFF;
+}
+
+/* The panel sets the padding of the buttons itself, but not of their content. */
+#launcher-1 image {
+    padding: 0 16px 0 28px;
+}
+
+#launcher-3 image {
+    padding: 0 14px;
+}
+
+#pulseaudio-button image, #xfce4-power-manager-plugin image, #launcher-9 image {
+    padding: 0 8px;
+}
+
+#sn-button, #systray-button {
+    margin: 0 4px;
+}
+
+#clock-button label {
+    padding: 0 28px 0 14px;
+    color: #FFFFFF;
+}
+
+/* Workspaces are plain numbers, and a crimson line marks the active one. */
+#pager-2 button label {
+    margin: 0 9px;
+    padding: 5px 0;
+    font-family: "JetBrains Mono";
+    font-weight: normal;
+}
+
+.xfce4-panel.background #pager-2 button:checked label,
+.xfce4-panel.background #pager-2 button:checked:backdrop label {
+    background-image: linear-gradient(@crimson_bright, @crimson_bright);
+    background-size: 100% 2px;
+    background-position: 0 31px;
+    background-repeat: no-repeat;
+    color: #FFFFFF;
+}
+
+/* The menus of both belong to their button. Switches keep no symbol there. */
+#pulseaudio-button switch image, #xfce4-power-manager-plugin switch image {
+    color: transparent;
+}
+
+#pulseaudio-button scale slider {
+    min-width: 12px;
+    min-height: 12px;
+    margin: -6px;
+    border: none;
+    border-radius: 6px;
+    background: #FFFFFF;
+}
+
+#pulseaudio-button scale highlight {
+    min-height: 2px;
+    background: @crimson_bright;
+}
+
+/* Labels under icons on the desktop. */
+XfdesktopIconView.view {
+    background: transparent;
+    color: @text_primary;
+}
+
+XfdesktopIconView.view:active, XfdesktopIconView.view .rubberband {
+    background: alpha(@surface_2, 0.8);
+}
+
+/* Alt+Tab */
+#xfwm-tabwin {
+    padding: 12px;
+    border: 1px solid @border_subtle;
+    border-radius: 4px;
+    background-color: alpha(@surface_1, 0.96);
+    color: @text_primary;
+}

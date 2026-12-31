@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Windows
+Comment=Switch between open windows (Super + W)
+Exec=yaksha-menu windows
+Icon=org.xfce.xfwm4

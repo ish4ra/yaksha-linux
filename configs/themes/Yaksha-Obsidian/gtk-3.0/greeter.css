@@ -1,0 +1,91 @@
+/* Yaksha Obsidian: login screen (lightdm-gtk-greeter) */
+
+#panel_window {
+    background-color: transparent;
+}
+
+#panel_window menubar, #panel_window menubar:backdrop {
+    background-color: transparent;
+}
+
+#panel_window menubar {
+    padding: 4px 20px;
+}
+
+#panel_window menubar > menuitem {
+    min-height: 22px;
+    padding: 8px 12px;
+    color: @text_primary;
+}
+
+#panel_window menubar > menuitem:disabled {
+    color: @text_primary;
+}
+
+/* One dark panel, as the launcher. The greeter gives it the style of a
+   key on a keyboard, and the shadow is what would remain of that. */
+#login_window, #login_window:backdrop,
+#power_window, #power_window:backdrop {
+    border: 1px solid @border_subtle;
+    border-radius: 4px;
+    box-shadow: none;
+    background-color: alpha(@surface_1, 0.96);
+    color: @text_primary;
+}
+
+#login_window {
+    min-width: 380px;
+}
+
+#content_frame, #buttonbox_frame {
+    border-style: none;
+    background-color: transparent;
+}
+
+#user_image_border {
+    border-style: none;
+    background: none;
+}
+
+#user_combobox button, #user_combobox button:backdrop,
+#user_combobox button:hover, #user_combobox button:focus {
+    padding: 0;
+    border-style: none;
+    background: none;
+    font-size: 125%;
+    font-weight: normal;
+}
+
+#login_window entry {
+    min-height: 38px;
+}
+
+#login_window button {
+    min-height: 30px;
+    padding: 4px 18px;
+}
+
+#login_button, #login_button:backdrop,
+#power_ok_button, #power_ok_button:backdrop {
+    border-color: @crimson_bright;
+    background: none;
+    color: @on_crimson;
+}
+
+#login_button:hover, #power_ok_button:hover {
+    border-color: @crimson_bright;
+    background: @crimson;
+}
+
+#login_button:disabled, #login_button:disabled:backdrop {
+    border-color: @border_subtle;
+    background: none;
+}
+
+#greeter_infobar label, #greeter_infobar:backdrop label {
+    color: @text_primary;
+}
+
+#greeter_infobar.error label, #greeter_infobar.error:backdrop label {
+    color: @crimson_bright;
+}

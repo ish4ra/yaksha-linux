@@ -1,0 +1,17 @@
+/* Yaksha Linux: Rofi. "yaksha-menu" opens it with the theme for each job. */
+configuration {
+    modes: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Yaksha-Icons";
+    terminal: "alacritty";
+    drun-match-fields: "name,generic,keywords";
+    sort: true;
+    sorting-method: "fzf";
+    drun-display-format: "{name}<span foreground='#7A8494' size='88%'>    {generic}</span>";
+    window-format: "{t}";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+@theme "launcher"

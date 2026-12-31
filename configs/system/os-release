@@ -1,0 +1,12 @@
+NAME="Yaksha Linux"
+PRETTY_NAME="Yaksha Linux (Obsidian Forge)"
+ID=yaksha
+ID_LIKE=debian
+VERSION_ID="0.1.0"
+VERSION="0.1.0 (Obsidian Forge)"
+VERSION_CODENAME=obsidian-forge
+DEBIAN_CODENAME=trixie
+HOME_URL="https://github.com/ish4ra/yaksha-linux"
+BUG_REPORT_URL="https://github.com/ish4ra/yaksha-linux/issues"
+ANSI_COLOR="38;2;225;29;72"
+LOGO=yaksha

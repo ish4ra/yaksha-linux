@@ -1,0 +1,19 @@
+/* Yaksha Obsidian: XFCE notifications */
+@import url("../gtk-3.0/colors.css");
+
+#XfceNotifyWindow {
+    padding: 14px 18px;
+    border: 1px solid @border_subtle;
+    border-radius: 4px;
+    background-color: @surface_1;
+    color: @text_secondary;
+}
+
+#XfceNotifyWindow label#summary {
+    color: #FFFFFF;
+    font-weight: normal;
+}
+
+#XfceNotifyWindow label#body {
+    color: @text_muted;
+}

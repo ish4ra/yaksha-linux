@@ -1,0 +1,6 @@
+
+# Yaksha Linux: a short prompt. The mark turns crimson after an error.
+PS1='\[\e[90m\]\w\[\e[0m\] $(if [ $? = 0 ]; then echo "\[\e[97m\]"; else echo "\[\e[91m\]"; fi)›\[\e[0m\] '
+
+# Yaksha Linux: system summary in every new terminal
+[ -r /etc/profile.d/yaksha-banner.sh ] && . /etc/profile.d/yaksha-banner.sh

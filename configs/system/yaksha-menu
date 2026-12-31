@@ -1,0 +1,240 @@
+#!/bin/bash
+#
+# Yaksha Linux: launcher, quick settings, power screen and list of shortcuts.
+# All of them are Rofi windows, so XFCE4 and i3wm share them.
+
+set -u
+
+usage() {
+    cat <<'TEXT'
+Usage: yaksha-menu <command>
+
+Commands:
+  apps      Search and start programs
+  windows   Search and switch between open windows
+  quick     Quick settings: network, sound, notifications and brightness
+  power     Lock, log out, suspend, restart or shut down
+  keys      Keyboard shortcuts
+TEXT
+}
+
+# row <icon> <text> <muted text> <id>: one line in the format of Rofi scripts
+row() {
+    printf "%s<span foreground='#7A8494' size='92%%'>    %s</span>\0icon\x1f%s\x1finfo\x1f%s\n" "$2" "$3" "$1" "$4"
+}
+
+# Never wait for a service that does not answer: the menu has to open at once.
+nm() {
+    timeout 1 nmcli "$@" 2>/dev/null
+}
+
+pa() {
+    timeout 1 env LC_ALL=C pactl "$@" 2>/dev/null
+}
+
+escape() {
+    local text=${1//&/&amp;}
+    text=${text//</&lt;}
+    printf '%s' "${text//>/&gt;}"
+}
+
+# ---------------------------------------------------------------------------
+# Quick settings
+# ---------------------------------------------------------------------------
+
+do_not_disturb() {
+    [[ $(xfconf-query -c xfce4-notifyd -p /do-not-disturb 2>/dev/null) == true ]]
+}
+
+quick_action() {
+    case $1 in
+        wifi)
+            if [[ $(nm radio wifi) == enabled ]]; then
+                nmcli radio wifi off
+            else
+                nmcli radio wifi on
+            fi
+            ;;
+        sound)      pa set-sink-mute @DEFAULT_SINK@ toggle ;;
+        microphone) pa set-source-mute @DEFAULT_SOURCE@ toggle ;;
+        notify)
+            if do_not_disturb; then
+                xfconf-query -c xfce4-notifyd -p /do-not-disturb -n -t bool -s false
+            else
+                xfconf-query -c xfce4-notifyd -p /do-not-disturb -n -t bool -s true
+            fi
+            ;;
+        brightness)
+            # 25, 50, 75, 100 and again from the start
+            local level
+            level=$(brightness)
+            brightnessctl --quiet --class=backlight set "$(((level / 25 % 4 + 1) * 25))%"
+            ;;
+    esac >/dev/null 2>&1
+}
+
+brightness() {
+    local values
+    IFS=, read -ra values < <(brightnessctl --machine-readable --class=backlight 2>/dev/null)
+    printf '%s' "${values[3]:-}" | tr -d '%'
+}
+
+quick_list() {
+    printf '\0markup-rows\x1ftrue\n\0no-custom\x1ftrue\n\0keep-selection\x1ftrue\n'
+
+    local state devices
+    devices=$(nm --terse --fields TYPE,CONNECTION device)
+    if grep -q '^wifi:' <<< "${devices}"; then
+        if [[ $(nm radio wifi) == enabled ]]; then
+            state=$(sed -n 's/^wifi://p' <<< "${devices}" | head -n 1)
+            row network-wireless Wi-Fi "$(escape "${state:-Not connected}")" wifi
+        else
+            row network-offline Wi-Fi Off wifi
+        fi
+    fi
+
+    if [[ $(pa get-sink-mute @DEFAULT_SINK@) == *yes ]]; then
+        row audio-volume-muted Sound Off sound
+    else
+        # The value is empty while the sound service is starting.
+        state=$(pa get-sink-volume @DEFAULT_SINK@ | grep -o '[0-9]*%' | head -n 1)
+        row audio-volume-high Sound "${state}" sound
+    fi
+    # Without a microphone, the default is a monitor of the speakers.
+    state=$(pa get-default-source)
+    if [[ -n ${state} && ${state} != *.monitor ]]; then
+        if [[ $(pa get-source-mute @DEFAULT_SOURCE@) == *yes ]]; then
+            row microphone-sensitivity-muted Microphone Off microphone
+        else
+            row microphone-sensitivity-high Microphone On microphone
+        fi
+    fi
+
+    if do_not_disturb; then
+        row notification-disabled Notifications Off notify
+    else
+        row notification Notifications On notify
+    fi
+    state=$(brightness)
+    [[ -z ${state} ]] || row display-brightness Brightness "${state}%" brightness
+
+    row video-display Displays "" displays
+    row preferences-system Settings "" settings
+    row preferences-desktop-keyboard Shortcuts "" keys
+    row system-shutdown Power "" power
+}
+
+# Rofi runs this again after every choice, until it prints nothing.
+quick() {
+    case ${ROFI_INFO:-} in
+        displays) open_later xfce4-display-settings ;;
+        settings) open_later xfce4-settings-manager ;;
+        keys)     open_later "$0" keys ;;
+        power)    open_later "$0" power ;;
+        *)
+            quick_action "${ROFI_INFO:-}"
+            quick_list
+            ;;
+    esac
+}
+
+# A second Rofi can only start after the first one has closed.
+open_later() {
+    (sleep 0.2; exec setsid --fork "$@") >/dev/null 2>&1 &
+}
+
+# ---------------------------------------------------------------------------
+# Power
+# ---------------------------------------------------------------------------
+
+power() {
+    case ${ROFI_INFO:-} in
+        lock)     open_later dm-tool lock ;;
+        logout)
+            if [[ -n $(pgrep -u "${UID}" -x i3) ]]; then
+                i3-msg exit >/dev/null
+            else
+                xfce4-session-logout --logout --fast >/dev/null 2>&1 &
+            fi
+            ;;
+        suspend)  systemctl suspend ;;
+        restart)  systemctl reboot ;;
+        shutdown) systemctl poweroff ;;
+        *)
+            printf '\0no-custom\x1ftrue\n'
+            printf '%s\0icon\x1f%s\x1finfo\x1f%s\n' \
+                Lock system-lock-screen lock \
+                'Log out' system-log-out logout \
+                Suspend system-suspend suspend \
+                Restart system-reboot restart \
+                'Shut down' system-shutdown shutdown
+            ;;
+    esac
+}
+
+# ---------------------------------------------------------------------------
+# Shortcuts
+# ---------------------------------------------------------------------------
+
+keys() {
+    [[ $# -eq 0 ]] || return 0
+    printf '\0markup-rows\x1ftrue\n'
+    local text key
+    while IFS='|' read -r text key; do
+        printf "%s<span foreground='#7A8494'>    %s</span>\n" "${text}" "${key}"
+    done <<'TEXT'
+Search programs|Super D
+Terminal|Super Enter
+Browser|Super B
+Files|Super N
+Quick settings|Super Q
+Power|Super Shift E
+This list|Super /
+TEXT
+    if [[ -n $(pgrep -u "${UID}" -x i3) ]]; then
+        while IFS='|' read -r text key; do
+            printf "%s<span foreground='#7A8494'>    %s</span>\n" "${text}" "${key}"
+        done <<'TEXT'
+Open windows|Super Tab
+Close window|Super Shift Q
+Full screen|Super F
+Next focus|Super arrows
+Move window|Super Shift arrows
+Resize|Super R
+Float window|Super Shift Space
+Split below|Super V
+Split beside|Super H
+Tabs|Super W
+Go to workspace|Super 1 to 0
+Send to workspace|Super Shift 1 to 0
+Reload i3|Super Shift C
+TEXT
+    else
+        while IFS='|' read -r text key; do
+            printf "%s<span foreground='#7A8494'>    %s</span>\n" "${text}" "${key}"
+        done <<'TEXT'
+Open windows|Super W
+Lock|Super L
+Displays|Super P
+Close window|Alt F4
+Switch windows|Alt Tab
+Move window|Super drag
+Resize window|Super right drag
+Next workspace|Ctrl Alt Right
+Stop a program|Ctrl Alt Esc
+TEXT
+    fi
+}
+
+case ${1:-} in
+    apps)    exec rofi -show drun -theme launcher ;;
+    windows) exec rofi -show window -theme launcher ;;
+    quick)   exec rofi -show quick -modes "quick:$0 --quick" -theme panel ;;
+    power)   exec rofi -show power -modes "power:$0 --power" -theme power ;;
+    keys)    exec rofi -show keys -modes "keys:$0 --keys" -theme keys ;;
+    --quick) quick ;;
+    --power) power ;;
+    --keys)  shift; keys "$@" ;;
+    help)    usage ;;
+    *)       usage >&2; exit 2 ;;
+esac

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=XFCE4
+Comment=Everyday desktop with floating windows
+Exec=startxfce4
+DesktopNames=XFCE

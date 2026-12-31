@@ -1,0 +1,2 @@
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;position:relative;font:14px Inter,sans-serif;color:#F1F5F9;-webkit-font-smoothing:antialiased}
+.wall{position:absolute;inset:0;width:1920px;height:1080px}.abs{position:absolute}.row{display:flex;align-items:center}.sp{flex:1}svg{display:block;flex:none}

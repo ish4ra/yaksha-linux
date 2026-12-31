@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Programs
+Comment=Search and start programs (Super + D)
+Exec=yaksha-menu apps
+Icon=yaksha-menu

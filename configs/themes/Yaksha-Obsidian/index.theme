@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Yaksha-Obsidian
+Comment=Obsidian surfaces, crimson focus and gold details for Yaksha Linux
+
+[X-GNOME-Metatheme]
+GtkTheme=Yaksha-Obsidian
+MetacityTheme=Yaksha-Obsidian
+IconTheme=Yaksha-Icons
+CursorTheme=Adwaita

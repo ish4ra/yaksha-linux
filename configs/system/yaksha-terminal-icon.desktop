@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal icon
+Comment=Give Alacritty windows the terminal icon of the icon theme
+Exec=/usr/libexec/yaksha-terminal-icon
+Icon=utilities-terminal

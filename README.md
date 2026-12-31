@@ -33,7 +33,7 @@ In Sri Lankan tradition, the *Yaksha* is a fierce and powerful spirit, carved in
 - **Yours to rebuild.** The whole system comes from readable scripts, from kernel configuration to bootable image.
 
 > [!NOTE]
-> Yaksha Linux is in early development. The brand identity and the kernel build are in place; the root filesystem, desktop and first ISO are not available yet. See the [roadmap](#development-roadmap).
+> Yaksha Linux is in early development. The kernel, the root filesystem, both desktops and the live ISO can be built with the scripts in this repository. There is no public release yet. See the [roadmap](#development-roadmap).
 
 ---
 
@@ -41,8 +41,8 @@ In Sri Lankan tradition, the *Yaksha* is a fierce and powerful spirit, carved in
 
 | | Pillar | What it delivers |
 |:---:|---|---|
-| **A** | **Sleek dark daily desktop** | Minimal XFCE4 in obsidian, crimson and gold. Firefox ESR, Thunar, PipeWire audio, and NetworkManager for Wi-Fi and Ethernet. |
-| **B** | **Power user and developer ready** | A second login session with preconfigured i3wm, Rofi and Alacritty. Neovim, tmux, git, curl, python3, build-essential, network diagnostics, `btop` and `fastfetch`. |
+| **A** | **Sleek dark daily desktop** | Minimal XFCE4 in near-black with thin line icons, a search launcher and quick settings. Firefox ESR, Thunar, PipeWire audio, and NetworkManager for Wi-Fi and Ethernet. |
+| **B** | **Power user and developer ready** | A second login session with preconfigured i3wm, Rofi and Alacritty. Neovim, tmux, git, curl, python3, a C toolchain (`gcc` and `make`), network diagnostics, `btop` and `yaksha-fetch`. |
 | **C** | **Ultra-lightweight and fast** | Minimal `debootstrap` base, no bloatware, zRAM on by default, a `zstd`-compressed SquashFS root, and one ISO that boots on both BIOS and UEFI. |
 
 ### Two sessions, one login
@@ -51,9 +51,9 @@ In Sri Lankan tradition, the *Yaksha* is a fierce and powerful spirit, carved in
 |---|---|---|
 | **Best for** | Everyday desktop use | Keyboard-driven development |
 | **Windows** | Floating | Tiling |
-| **Launcher** | Application menu | Rofi |
+| **Launcher** | Search launcher (Rofi) | Search launcher (Rofi) |
 | **Terminal** | Alacritty | Alacritty |
-| **Wallpaper** | [Obsidian Emblem](./branding/wallpapers/yaksha-obsidian-emblem.svg) | [Dev Minimal](./branding/wallpapers/yaksha-dev-minimal.svg) |
+| **Wallpaper** | [Blade](./branding/wallpapers/yaksha-blade.jpg) | [Blade](./branding/wallpapers/yaksha-blade.jpg) |
 
 ---
 
@@ -83,7 +83,7 @@ The design language is called **Obsidian Forge**: near-black surfaces, ember-red
 | ![F1F5F9](https://img.shields.io/badge/%23F1F5F9-F1F5F9?style=for-the-badge) | Silver | `#F1F5F9` | Primary text |
 | ![94A3B8](https://img.shields.io/badge/%2394A3B8-94A3B8?style=for-the-badge) | Slate | `#94A3B8` | Secondary text |
 
-The full specification, including the 16-color terminal palette, is in the [Design System](./branding/DESIGN_SYSTEM.md). To see everything together, clone the repository and open `branding/preview.html` in a browser.
+The full specification, including the 16-color terminal palette, is in the [Design System](./branding/DESIGN_SYSTEM.md).
 
 ---
 
@@ -133,22 +133,34 @@ The full specification, including the 16-color terminal palette, is in the [Desi
 ```text
 yaksha-linux/
 ├── .github/workflows/
-│   └── build-kernel.yml                  # cloud kernel build
+│   ├── build-kernel.yml                  # cloud kernel build
+│   └── build-iso.yml                     # cloud ISO build and boot test
 ├── branding/
+│   ├── archive/                          # earlier looks, not in the ISO
 │   ├── ascii/
-│   │   └── yaksha-ascii.txt              # fastfetch logo
+│   │   └── yaksha-ascii.txt              # yaksha-fetch logo
 │   ├── banners/
 │   │   └── yaksha-github-banner.svg
+│   ├── icons/
+│   │   └── Yaksha-Icons/                 # SVG icon theme of both desktops
 │   ├── logos/
 │   │   ├── yaksha-logo-v1-mask.svg       # primary mark
 │   │   ├── yaksha-logo-v2-monogram.svg
 │   │   ├── yaksha-logo-v3-crest.svg
-│   │   └── yaksha-logo-mono-white.svg    # GRUB and Plymouth
+│   │   └── yaksha-logo-mono-white.svg    # boot menu and login screen
 │   ├── wallpapers/
+│   │   ├── yaksha-blade.jpg              # default in both sessions
 │   │   ├── yaksha-obsidian-emblem.svg
 │   │   └── yaksha-dev-minimal.svg
-│   ├── DESIGN_SYSTEM.md
-│   └── preview.html                      # local brand showcase
+│   └── DESIGN_SYSTEM.md
+├── configs/
+│   ├── alacritty/  rofi/                 # terminal and launcher
+│   ├── i3/  picom/                       # i3wm session
+│   ├── xfce4/                            # XFCE4 session
+│   ├── gtk-3.0/  themes/                 # Yaksha-Obsidian theme
+│   ├── lightdm/                          # login screen
+│   ├── grub/                             # boot menu
+│   └── system/                           # os-release, package sources, zRAM, yaksha-menu
 ├── docs/
 │   ├── ARCHITECTURE.md                   # how the system is built and boots
 │   └── NAME_ARCHIVE.md
@@ -156,33 +168,45 @@ yaksha-linux/
 │   └── yaksha.config                     # kernel configuration fragment
 ├── scripts/
 │   ├── 00-setup-host.sh
-│   └── 01-build-kernel.sh
+│   ├── 01-build-kernel.sh
+│   ├── 02-build-rootfs.sh
+│   ├── 03-build-iso.sh
+│   └── 04-test-iso.sh
+├── src/
+│   ├── common/                           # shared code of both tools
+│   ├── yaksha-ctl/                       # system status and hardware
+│   └── yaksha-fetch/                     # system summary with the mask
 ├── .gitignore
 ├── LICENSE
+├── Makefile                              # builds the native tools
 └── README.md
 ```
 
-The remaining build scripts will join the tree as each phase lands. The [architecture document](./docs/ARCHITECTURE.md) describes the full pipeline.
+The [architecture document](./docs/ARCHITECTURE.md) describes the full pipeline.
 
 ---
 
 ## Build and Live-USB Quickstart
 
 > [!IMPORTANT]
-> Steps 0 and 1 are available now and build the kernel. Steps 2 and 3 arrive in Phases 2 to 4, so there is no ISO to flash yet.
+> There is no public release to download yet. Build the ISO yourself, on GitHub Actions or on a Linux host.
 
 ### 1. Build the ISO
 
-The build is split into four scripts, run in order on an `x86_64` Debian or Ubuntu host.
+**On GitHub Actions.** This works from any computer. Open the **Actions** tab and run two workflows, one after the other:
+
+1. **Build kernel** produces the artifact `yaksha-kernel-x86_64`. It is kept for 90 days, so you rarely need to repeat this step.
+2. **Build ISO** takes the latest kernel, builds the system, tests it in a virtual machine and produces the artifact `yaksha-linux-iso-x86_64`. Unpack the downloaded ZIP file to get the ISO and its checksum.
+
+**On an `x86_64` Debian or Ubuntu host.** Run the scripts in order. Step 2 needs `sudo`.
 
 | Step | Script | Purpose |
 |:---:|---|---|
 | 0 | [`00-setup-host.sh`](./scripts/00-setup-host.sh) | Install build dependencies and check the host |
 | 1 | [`01-build-kernel.sh`](./scripts/01-build-kernel.sh) | Fetch, configure and compile the `-yaksha` kernel |
-| 2 | `02-build-rootfs.sh` | Bootstrap Debian, then install and theme both desktops |
-| 3 | `03-build-iso.sh` | Compress the root filesystem and assemble the hybrid ISO |
-
-The kernel can also be built on GitHub Actions, without a Linux machine: open the **Actions** tab, choose **Build kernel** and run the workflow. The result is an artifact named `yaksha-kernel-x86_64`.
+| 2 | [`02-build-rootfs.sh`](./scripts/02-build-rootfs.sh) | Bootstrap Debian, install and theme both desktops, then compress the result |
+| 3 | [`03-build-iso.sh`](./scripts/03-build-iso.sh) | Assemble the hybrid ISO in `build/` |
+| 4 | [`04-test-iso.sh`](./scripts/04-test-iso.sh) | Optional: boot the ISO in a virtual machine and check the system |
 
 ### 2. Flash it to a USB drive
 
@@ -192,12 +216,16 @@ The kernel can also be built on GitHub Actions, without a Linux machine: open th
 | Tool | Runs on | How |
 |---|---|---|
 | [Ventoy](https://www.ventoy.net) | Windows, Linux | Install Ventoy to the drive once, then copy the ISO onto it |
-| [Rufus](https://rufus.ie) | Windows | Select the ISO and the drive, then press Start |
+| [Rufus](https://rufus.ie) | Windows | Select the ISO and the drive, press Start, and choose **DD Image** when it asks |
 | [balenaEtcher](https://etcher.balena.io) | Windows, macOS, Linux | Select the ISO, select the drive, flash |
 
 ### 3. Boot
 
-Restart, open your firmware's boot menu, choose the USB drive, and pick **XFCE4** or **i3wm** at the login screen.
+Turn Secure Boot off in the firmware settings, because the kernel is not signed. Restart, open your firmware's boot menu, choose the USB drive, and pick **XFCE4** or **i3wm** in the session menu at the top right of the login screen.
+
+Log in as `yaksha` with the password `yaksha`. This is a live system: files you save in it are lost at shutdown.
+
+In both sessions, `Super+Enter` opens a terminal and `Super+D` the launcher. `Super+Q` opens quick settings, `Super+Shift+E` the power screen, and `Super+/` a list of all shortcuts.
 
 ---
 
@@ -205,9 +233,9 @@ Restart, open your firmware's boot menu, choose the USB drive, and pick **XFCE4*
 
 - [x] **Phase 0: Identity.** Logos, banner, wallpapers, terminal art, design system
 - [x] **Phase 1: Kernel.** Build host setup and the custom Linux 6.18 LTS `-yaksha` kernel
-- [ ] **Phase 2: Root filesystem.** Minimal Debian base, zRAM, networking, audio, developer toolkit
-- [ ] **Phase 3: Desktop.** LightDM, themed XFCE4 and i3wm sessions, Rofi, Alacritty, fastfetch
-- [ ] **Phase 4: Live ISO.** Boot splash, SquashFS image, hybrid BIOS + UEFI ISO, first public release
+- [x] **Phase 2: Root filesystem.** Minimal Debian base, zRAM, networking, audio, developer toolkit, native `yaksha-fetch` and `yaksha-ctl`
+- [x] **Phase 3: Desktop.** LightDM, themed XFCE4 and i3wm sessions, Rofi, Alacritty
+- [ ] **Phase 4: Live ISO.** SquashFS image and hybrid BIOS + UEFI ISO (done), boot splash, first public release
 
 ---
 

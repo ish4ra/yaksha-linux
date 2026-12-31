@@ -1,0 +1,7 @@
+/* Yaksha Linux: the list of keyboard shortcuts */
+@import "yaksha"
+
+window       { location: center; anchor: center; }
+listview     { lines: 10; columns: 2; }
+element      { children: [ element-text ]; padding: 13px 28px; }
+element-text { font: "Inter 11"; }

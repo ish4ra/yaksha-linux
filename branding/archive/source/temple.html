@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=EB+Garamond:wght@400;500&display=block"><link rel="stylesheet" href="base.css"><style>
+body{background:radial-gradient(1300px 900px at 62% 100%,#3d0a17 0,#1d060d 45%,#0b0406 100%);color:#efe6d2}.s{font-family:"EB Garamond"}
+.lq{background:linear-gradient(180deg,rgba(30,12,16,.97),rgba(18,8,11,.98));border:1px solid #6d5620;border-radius:6px;box-shadow:inset 0 0 0 3px rgba(18,8,11,1),inset 0 0 0 4px rgba(212,175,55,.22),0 30px 70px rgba(0,0,0,.6)}
+.dock{left:20px;top:50%;transform:translateY(-50%);width:84px;padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:13px;border-radius:44px}
+.med{border-radius:50%;display:grid;place-items:center;position:relative;color:#e8c766;background:radial-gradient(circle at 38% 26%,#b01c3f,#7a0f2a 48%,#3f0615);box-shadow:inset 0 0 0 1.5px #d4af37,inset 0 0 0 4px rgba(40,4,14,.75),inset 0 0 0 5px rgba(212,175,55,.45),0 5px 12px rgba(0,0,0,.55)}
+.med svg,.gi{color:#f0d27c}.g .f{fill:currentColor;fill-opacity:.26}.g .s{fill:currentColor}
+.menu{left:124px;top:108px;width:560px;padding:34px 34px 26px}.menu h1{font:400 40px "EB Garamond";color:#f3dfa3;letter-spacing:.2px}.sr{border-bottom:1px solid #6d5620;padding:12px 2px;margin:14px 0 20px;color:#a8977a;gap:12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);row-gap:20px}.app{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13.5px;color:#e4d9c0}
+.win{right:70px;top:108px;width:1000px;height:560px;overflow:hidden}.hd{height:62px;padding:0 26px;gap:14px;border-bottom:1px solid rgba(212,175,55,.2);color:#cdb97f}.side{width:210px;padding:20px 14px;border-right:1px solid rgba(212,175,55,.16)}.side div{padding:9px 12px;gap:12px;color:#cfc3a9}.side svg{color:#d4af37}.side .on{background:#7a0f2a;color:#fff6dd;border-radius:3px}.side .on svg{color:#f3d98d}
+.fl{display:grid;grid-template-columns:repeat(4,1fr);padding:28px 16px;row-gap:26px;align-content:start}
+.top{right:24px;top:20px;gap:18px;color:#e8c766;font-size:14px}
+</style><body><script src="lib.js"></script><script>
+const cx=1240,cy=1110;let o='';const ring=(r,w=1,a=.6)=>o+=`<circle cx="${cx}" cy="${cy}" r="${r}" stroke-width="${w}" opacity="${a}"/>`;
+const rot=(n,f,off=0)=>{for(let i=0;i<n;i++){const a=-92+184*(i+off)/(n-1);o+=`<g transform="translate(${cx} ${cy}) rotate(${a.toFixed(3)})">${f(i)}</g>`}};
+const A=a=>`opacity="${a}"`;
+// Flames
+ring(905,2.2,.9);ring(896,.8,.5);rot(61,()=>`<path ${A(.85)} d="M-20-804C-26-838-6-846-8-886 12-868 22-842 12-826 24-832 25-846 22-856 34-836 30-812 20-804M-11-806C-14-826 0-834 2-856 10-836 2-828 4-806"/>`);
+ring(798,1.6,.85);ring(782,1.6,.85);rot(151,()=>`<circle cy="-790" r="3.200" fill="url(#gg)" stroke="none" ${A(.75)}/>`);ring(774,.8,.5);
+// Scrolling vine
+{let p='';for(let i=0;i<=720;i++){const t=(-92+184*i/720)*Math.PI/180,r=700+30*Math.sin(i/720*Math.PI*30);p+=(i?'L':'M')+(cx+r*Math.sin(t)).toFixed(1)+' '+(cy-r*Math.cos(t)).toFixed(1);}o+=`<path d="${p}" stroke-width="2.400" opacity=".9"/>`;}
+rot(31,i=>{const s=i%2?-1:1;return `<g transform="translate(0 -700) scale(1 ${s})"><path ${A(.85)} stroke-width="1.500" d="M-34 6C-30-26 4-36 16-14 25 4 8 20-5 13-15 7-12-7-1-6 6-5 6 3 1 4"/><path ${A(.7)} d="M16-14C30-24 38-40 34-54 20-50 10-38 10-24M-22-20C-34-26-42-38-40-52-26-48-16-38-14-27M-5 13C-6 26 2 36 14 40 18 28 12 18 4 13"/></g>`});
+ring(630,1.6,.85);ring(616,1.6,.85);rot(121,()=>`<circle cy="-623" r="3" fill="url(#gg)" stroke="none" ${A(.75)}/>`);ring(608,.8,.5);
+// Procession of lozenges
+rot(47,i=>`<path ${A(.8)} d="M0-594L16-562 0-530-16-562ZM0-580L9-562 0-544-9-562Z"/><circle cx="19" cy="-534" r="1.800" ${A(.6)}/>`);
+ring(518,1.600,.85);ring(508,.8,.5);
+// Lotus
+rot(19,()=>`<path ${A(.9)} stroke-width="1.700" d="M-46-330C-58-404-34-456 0-494 34-456 58-404 46-330"/><path ${A(.55)} d="M-33-330C-42-394-24-436 0-466 24-436 42-394 33-330M0-466V-330M-11-442C-19-404-19-364-15-330M11-442C19-404 19-364 15-330"/>`);
+rot(18,()=>`<path ${A(.6)} d="M-18-452C-14-472-8-484 0-498 8-484 14-472 18-452"/>`);
+ring(330,2,.9);ring(320,.8,.5);rot(25,()=>`<path ${A(.85)} d="M-18-222C-24-262-14-288 0-308 14-288 24-262 18-222M0-296V-222"/>`);ring(222,1.600,.85);ring(206,.8,.5);
+document.body.insertAdjacentHTML('beforeend',`<svg class="wall" viewBox="0 0 1920 1080" fill="none" stroke="url(#gg)" stroke-width="1.200" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="-900" y1="-900" x2="1900" y2="1100"><stop offset="0" stop-color="#fff0c0"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#7a5c14"/></linearGradient><radialGradient id="mk" gradientUnits="userSpaceOnUse" cx="900" cy="560" r="1000"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></radialGradient><linearGradient id="lac" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#b01c3f"/><stop offset=".55" stop-color="#7a0f2a"/><stop offset="1" stop-color="#4a0818"/></linearGradient><linearGradient id="gfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#a07c1c"/></linearGradient><mask id="m"><rect width="1920" height="1080" fill="url(#mk)"/></mask></defs><g mask="url(#m)">${o}</g></svg>
+<div class="abs dock lq">${['folder','globe','terminal','code','pulse','music','sliders'].map(n=>`<div class="med" style="width:54px;height:54px">${g(n,25,1.700)}</div>`).join('')}</div>
+<div class="abs top row">${g('wifi',18,1.700)}${g('vol',18,1.700)}${g('batt',21,1.600)}<span class="s" style="font-size:20px;color:#f3dfa3">Thursday 31 December, 12:23</span></div>
+<div class="abs" style="left:48px;top:18px;color:#e8c766">${mark(28)}</div>
+<div class="abs menu lq"><h1>Good afternoon</h1><div class="sr row">${g('search',18,1.700)}Search programs</div><div class="grid">${[['folder','Files'],['globe','Browser'],['terminal','Terminal'],['code','Editor'],['pulse','Monitor'],['sliders','Settings'],['vol','Mixer'],['box','Software'],['image','Photos'],['music','Music'],['mail','Mail'],['calc','Calculator']].map(r=>`<div class="app"><div class="med" style="width:76px;height:76px">${g(r[0],35,1.500)}</div>${r[1]}</div>`).join('')}</div>
+<div class="row" style="margin-top:28px;padding-top:18px;border-top:1px solid rgba(212,175,55,.2);gap:20px;color:#d4af37"><span class="s" style="font-size:19px;color:#e8d6a5">Yaksha</span><div class="sp"></div>${g('lock',20,1.600)}${g('power',20,1.700)}</div></div>
+<div class="abs win lq"><div class="hd row">${g('left',20,1.700)}<span class="s" style="font-size:23px;color:#f3dfa3">Home</span><div class="sp"></div>${g('search',18,1.700)}<span style="width:8px"></span>${g('min',17,1.700)}${g('max',16,1.700)}${g('x',17,1.700)}</div><div style="display:flex;height:496px"><div class="side"><div class="row on">${g('home',19,1.600)}Home</div><div class="row">${g('doc',19,1.600)}Documents</div><div class="row">${g('down',19,1.600)}Downloads</div><div class="row">${g('image',19,1.600)}Pictures</div><div class="row">${g('trash',19,1.600)}Trash</div></div><div class="fl sp">${['Desktop','Documents','Downloads','Music','Pictures','Public','Templates','Videos'].map(t=>`<div class="app gi" style="color:#e4d9c0">${goldfold(t,92)}${t}</div>`).join('')}</div></div></div>`);
+</script>

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=i3wm
+Comment=Keyboard-driven desktop with tiling windows
+Exec=i3
+DesktopNames=i3

@@ -1,0 +1,25 @@
+/* Yaksha Obsidian: colors. Crimson is only for what is active or wrong. */
+
+/* Surfaces and borders */
+@define-color surface_0      #0D0D12;
+@define-color surface_1      #0D0D12;
+@define-color surface_2      #1C1C24;
+@define-color border_subtle  #26262F;
+@define-color border_strong  #363642;
+
+/* Accents. Only the bright variants are legible as small text. */
+@define-color crimson        #E11D48;
+@define-color crimson_bright #FF2A54;
+@define-color crimson_deep   #8E1230;
+@define-color gold_bright    #F5C451;
+
+/* Text */
+@define-color text_primary   #E2E8F0;
+@define-color text_secondary #C3CAD6;
+@define-color text_muted     #8A93A3;
+@define-color text_disabled  #5D6675;
+@define-color on_crimson     #FFFFFF;
+
+/* Status */
+@define-color success        #3FB27F;
+@define-color info           #82AAFF;
