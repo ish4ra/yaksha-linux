@@ -325,7 +325,7 @@ yaksha-linux/
 │   ├── grub/                  # boot menu and its theme
 │   └── system/                # os-release, package sources, zRAM, yaksha-menu, terminal prompt and icon
 ├── docs/
-│   ├── archive/               # earlier README and banner
+│   ├── archive/               # earlier README and banners
 │   ├── ARCHITECTURE.md
 │   └── NAME_ARCHIVE.md
 ├── kernel/

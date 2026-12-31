@@ -292,7 +292,7 @@ yaksha-linux/
 │   ├── grub/                             # boot menu
 │   └── system/                           # os-release, package sources, zRAM, yaksha-menu
 ├── docs/
-│   ├── archive/                          # earlier README and banner
+│   ├── archive/                          # earlier README and banners
 │   ├── ARCHITECTURE.md                   # how the system is built and boots
 │   └── NAME_ARCHIVE.md
 ├── kernel/
