@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./branding/banners/yaksha-banner-v5.svg" alt="Yaksha Linux: forged from the Linux kernel, crafted in Sri Lanka" width="100%">
+  <img src="./branding/banners/yaksha-banner-v4.svg" alt="Yaksha Linux: forged from the Linux kernel, crafted in Sri Lanka" width="100%">
 </p>
 
 <p align="center">
