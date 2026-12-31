@@ -2,7 +2,7 @@
 
 This document describes how Yaksha Linux is built and how it boots. The [README](../README.md) covers what the system is for, and the [Design System](../branding/DESIGN_SYSTEM.md) covers how it looks.
 
-**Status:** The whole pipeline is implemented, from the kernel to a tested live ISO. The boot splash and the first public release are still open.
+**Status:** The whole pipeline is implemented, from the kernel to the live ISO. The kernel is done. The ISO builds in the cloud and boots to a login, but has not passed all boot tests yet. The boot splash and the first public release are still open.
 
 ## Contents
 
@@ -60,8 +60,8 @@ This document describes how Yaksha Linux is built and how it boots. The [README]
 | 0 | [`00-setup-host.sh`](../scripts/00-setup-host.sh) | 1 | Installed build tools |
 | 1 | [`01-build-kernel.sh`](../scripts/01-build-kernel.sh) | 1 | `build/kernel/` |
 | 2 | [`02-build-rootfs.sh`](../scripts/02-build-rootfs.sh) | 2 and 3 | `build/rootfs/`, `build/iso-staging/live/` |
-| 3 | [`03-build-iso.sh`](../scripts/03-build-iso.sh) | 4 | `build/yaksha-linux-x86_64.iso`, `build/SHA256SUMS` |
-| 4 | [`04-test-iso.sh`](../scripts/04-test-iso.sh) | 4 | `build/boot-test/` |
+| 3 | [`03-build-iso.sh`](../scripts/03-build-iso.sh) | 3 | `build/yaksha-linux-x86_64.iso`, `build/SHA256SUMS` |
+| 4 | [`04-test-iso.sh`](../scripts/04-test-iso.sh) | 3 | `build/boot-test/` |
 
 `build/` is ignored by Git.
 
@@ -315,7 +315,7 @@ yaksha-linux/
 ├── .github/workflows/
 │   ├── build-kernel.yml       # cloud kernel build
 │   └── build-iso.yml          # cloud ISO build and boot test
-├── branding/                  # SVG sources, icon theme, Design System and archived looks
+├── branding/                  # SVG sources, icon theme, Design System, screenshots and archived looks
 ├── configs/
 │   ├── alacritty/, rofi/      # terminal and launcher, in both sessions
 │   ├── i3/, picom/            # i3wm session
@@ -325,6 +325,7 @@ yaksha-linux/
 │   ├── grub/                  # boot menu and its theme
 │   └── system/                # os-release, package sources, zRAM, yaksha-menu, terminal prompt and icon
 ├── docs/
+│   ├── archive/               # earlier README and banner
 │   ├── ARCHITECTURE.md
 │   └── NAME_ARCHIVE.md
 ├── kernel/

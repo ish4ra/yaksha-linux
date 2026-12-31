@@ -1,5 +1,8 @@
-*.html linguist-documentation
-branding/* linguist-documentation
+# GitHub language bar: count only what Yaksha Linux is written in.
 branding/** linguist-documentation
-docs/* linguist-documentation
 docs/** linguist-documentation
+*.html linguist-documentation
+
+# Theme styling and one small desktop helper
+*.css linguist-detectable=false
+configs/system/yaksha-terminal-icon linguist-detectable=false

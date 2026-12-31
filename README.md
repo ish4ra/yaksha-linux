@@ -3,18 +3,19 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Kernel-Linux%206.18%20LTS-E11D48?style=for-the-badge&labelColor=111118&logo=linux&logoColor=F5C451" alt="Kernel: Linux 6.18 LTS">
-  <img src="https://img.shields.io/badge/Arch-x86__64-D4AF37?style=for-the-badge&labelColor=111118" alt="Arch: x86_64">
-  <img src="https://img.shields.io/badge/Boot-Hybrid%20BIOS%20%2B%20UEFI-E11D48?style=for-the-badge&labelColor=111118" alt="Boot: Hybrid BIOS + UEFI">
+  <img src="https://img.shields.io/badge/Kernel-6.18.71%20LTS-E11D48?style=for-the-badge&labelColor=111118&logo=linux&logoColor=F5C451" alt="Kernel: 6.18.71 LTS">
+  <img src="https://img.shields.io/badge/Code-Pure%20C%20%2B%20Shell-D4AF37?style=for-the-badge&labelColor=111118" alt="Code: Pure C + Shell">
+  <img src="https://img.shields.io/badge/Desktop-XFCE4%20%2B%20i3wm-E11D48?style=for-the-badge&labelColor=111118" alt="Desktop: XFCE4 + i3wm">
   <br>
-  <img src="https://img.shields.io/badge/Desktop-XFCE4%20%2B%20i3wm-D4AF37?style=for-the-badge&labelColor=111118" alt="Desktop: XFCE4 + i3wm">
-  <img src="https://img.shields.io/badge/Origin-Sri%20Lanka-E11D48?style=for-the-badge&labelColor=111118" alt="Origin: Sri Lanka">
-  <img src="https://img.shields.io/badge/Status-Active%20Development-D4AF37?style=for-the-badge&labelColor=111118" alt="Status: Active Development">
+  <img src="https://img.shields.io/badge/Boot-Hybrid%20BIOS%20%2B%20UEFI-D4AF37?style=for-the-badge&labelColor=111118" alt="Boot: Hybrid BIOS + UEFI">
+  <img src="https://img.shields.io/badge/Arch-x86__64-E11D48?style=for-the-badge&labelColor=111118" alt="Arch: x86_64">
+  <img src="https://img.shields.io/badge/Origin-Sri%20Lanka-D4AF37?style=for-the-badge&labelColor=111118" alt="Origin: Sri Lanka">
 </p>
 
 <p align="center">
   <a href="#the-three-pillars">Pillars</a> ·
-  <a href="#visual-identity">Identity</a> ·
+  <a href="#design--blade-identity">Design</a> ·
+  <a href="#terminal-showcase">Terminal</a> ·
   <a href="#system-architecture">Architecture</a> ·
   <a href="#build-and-live-usb-quickstart">Quickstart</a> ·
   <a href="#development-roadmap">Roadmap</a>
@@ -22,7 +23,7 @@
 
 ---
 
-**Yaksha Linux is a fast, dark, Live-USB operating system for people who want to own their machine.** It pairs a custom `-yaksha` build of the mainline Linux 6.18 LTS kernel with a minimal Debian base, and boots into your choice of a clean XFCE4 desktop or a ready-made i3 tiling session.
+**Yaksha Linux is a fast, dark, Live-USB operating system for people who want to own their machine.** It pairs a custom `-yaksha` build of the Linux 6.18 LTS kernel with a minimal Debian base and system tools written in pure C. It boots into your choice of a calm XFCE4 desktop or a ready-made i3 tiling session.
 
 In Sri Lankan tradition, the *Yaksha* is a fierce and powerful spirit, carved into masks with staring eyes, tusks and towering crowns. This system borrows that character: powerful, watchful, and stripped to what matters.
 
@@ -33,7 +34,7 @@ In Sri Lankan tradition, the *Yaksha* is a fierce and powerful spirit, carved in
 - **Yours to rebuild.** The whole system comes from readable scripts, from kernel configuration to bootable image.
 
 > [!NOTE]
-> Yaksha Linux is in early development. The kernel, the root filesystem, both desktops and the live ISO can be built with the scripts in this repository. There is no public release yet. See the [roadmap](#development-roadmap).
+> Yaksha Linux is in early development. The kernel is done. The live ISO builds in the cloud and is now in boot testing. There is no public release yet. See the [roadmap](#development-roadmap).
 
 ---
 
@@ -41,8 +42,8 @@ In Sri Lankan tradition, the *Yaksha* is a fierce and powerful spirit, carved in
 
 | | Pillar | What it delivers |
 |:---:|---|---|
-| **A** | **Sleek dark daily desktop** | Minimal XFCE4 in near-black with thin line icons, a search launcher and quick settings. Firefox ESR, Thunar, PipeWire audio, and NetworkManager for Wi-Fi and Ethernet. |
-| **B** | **Power user and developer ready** | A second login session with preconfigured i3wm, Rofi and Alacritty. Neovim, tmux, git, curl, python3, a C toolchain (`gcc` and `make`), network diagnostics, `btop` and `yaksha-fetch`. |
+| **A** | **The Blade desktop** | Minimal XFCE4 in near-black, with the custom `Yaksha-Obsidian` theme and the `Yaksha-Icons` line icons. A search launcher, quick settings and a power screen, all from the keyboard. Firefox ESR, Thunar, PipeWire audio, and NetworkManager for Wi-Fi and Ethernet. |
+| **B** | **Native tools for power users** | [`yaksha-fetch`](./src/yaksha-fetch/main.c) and [`yaksha-ctl`](./src/yaksha-ctl/main.c), written in pure C with no dependencies. A second session with i3wm, Rofi and Alacritty. Neovim, tmux, git, curl, python3, `gcc`, `make`, network diagnostics and `btop`. |
 | **C** | **Ultra-lightweight and fast** | Minimal `debootstrap` base, no bloatware, zRAM on by default, a `zstd`-compressed SquashFS root, and one ISO that boots on both BIOS and UEFI. |
 
 ### Two sessions, one login
@@ -51,15 +52,35 @@ In Sri Lankan tradition, the *Yaksha* is a fierce and powerful spirit, carved in
 |---|---|---|
 | **Best for** | Everyday desktop use | Keyboard-driven development |
 | **Windows** | Floating | Tiling |
-| **Launcher** | Search launcher (Rofi) | Search launcher (Rofi) |
-| **Terminal** | Alacritty | Alacritty |
-| **Wallpaper** | [Blade](./branding/wallpapers/yaksha-blade.jpg) | [Blade](./branding/wallpapers/yaksha-blade.jpg) |
+| **Shared** | Launcher, quick settings, power screen, terminal, icons, wallpaper | The same |
 
 ---
 
-## Visual Identity
+## Design & Blade Identity
 
-The design language is called **Obsidian Forge**: near-black surfaces, ember-red action, temple-gold detail, and geometry cut from the symmetry of Sri Lankan masks.
+**One blade of light on obsidian.** The same picture carries you from the first second to the desktop: boot menu, login screen, then XFCE4 or i3. Panels are near-black, icons are thin silver lines, and crimson marks only what is active.
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><img src="./branding/screenshots/boot-menu.jpg" alt="Boot menu with the white Yaksha mask above three start options"><br><b>1. Boot menu</b><br>GRUB, on BIOS and UEFI</td>
+    <td align="center" width="50%"><img src="./branding/screenshots/login.jpg" alt="Login screen with the white Yaksha mask beside the password field"><br><b>2. Login</b><br>LightDM, with both sessions</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="./branding/screenshots/quick-settings.jpg" alt="XFCE4 desktop with the quick settings panel open"><br><b>3. Desktop</b><br>Quick settings, <code>Super+Q</code></td>
+    <td align="center" width="50%"><img src="./branding/screenshots/power.jpg" alt="Power screen with lock, log out, suspend, restart and shut down"><br><b>4. Power</b><br>Lock to shut down, <code>Super+Shift+E</code></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Development previews, rendered with the real programs and themes.</sub></p>
+
+| Part | What makes it Yaksha |
+|---|---|
+| [`Yaksha-Icons`](./branding/icons/Yaksha-Icons) | 386 custom SVG icons on a 16-pixel grid. Silver lines at every size, with crimson only for a warning state such as a muted speaker. |
+| [`Yaksha-Obsidian`](./configs/themes/Yaksha-Obsidian) | The GTK theme of both sessions and the login screen, with matching window borders and notifications. |
+| [Launcher and panels](./configs/rofi) | Search, windows, quick settings, power and shortcuts. One Rofi design, shared by XFCE4 and i3. |
+| [Blade wallpaper](./branding/wallpapers/yaksha-blade.jpg) | One edge of light in 4K, from the boot menu to the desktop. |
+
+### The marks
 
 <table align="center">
   <tr>
@@ -69,7 +90,7 @@ The design language is called **Obsidian Forge**: near-black surfaces, ember-red
   </tr>
 </table>
 
-### Color palette
+### Obsidian, crimson and gold
 
 | Swatch | Name | Hex | Role |
 |:---:|---|---|---|
@@ -87,22 +108,80 @@ The full specification, including the 16-color terminal palette, is in the [Desi
 
 ---
 
+## Terminal Showcase
+
+Two native tools, written in C11 with no dependencies. They read `/proc`, `/sys` and `os-release` directly and never start another program.
+
+**`yaksha-fetch`** greets you in every new terminal. This is its output from a real cloud boot of the ISO:
+
+```text
+~ › yaksha-fetch
+
+    ,              /\              .
+   d#.            /##\            ,#b
+  .###b.     .#. \####/ ,#,     ,d###,
+  `######b,  ###. \##/ ,###  .d######'
+   `########b.`##  \/  ##',d########'    yaksha@yaksha
+    `Y##########b,    .d##########P'     -------------
+  .   `"Y#########b.,d#########P"'   ,   OS      Yaksha Linux (Obsidian Forge)
+  `#b,    `""Y#####||#####P""'    .d#'   Kernel  6.18.71-yaksha x86_64
+   `###, ####b,.`Y#||#P',.d#### .###'    Uptime  7 secs
+    Y###, Y#  ###b,  .d###  #P .###P     CPU     Intel Xeon 6973P-C (2C/2T)
+    `####b, `Y###P'.,`Y###P' .d####'     Memory  298.4 MiB / 3.8 GiB (8%)
+     #######b,    d##b    .d#######      Shell   bash
+     `#####P"  .d######b,  "Y#####'      DE/WM   Console
+       `YP' ,d  `"Y##P"'  b. `YP'
+         ' d#P            Y#b `
+         b.`#b            d#',d
+         `#b,"' .d####b, `".d#'
+           `"Y############P"'
+               `"Y####P"'
+```
+
+**`yaksha-ctl`** answers what the machine is doing. It only reads, so it needs no root. The values here are examples:
+
+```text
+~ › yaksha-ctl status
+
+Yaksha Linux 0.1.0 (Obsidian Forge)
+  Kernel      6.18.71-yaksha x86_64
+  Mode        Live. Changes are lost at shutdown
+  Uptime      47 mins
+  Memory      1.7 GiB used of 15.5 GiB (11%)
+  Swap        256.0 MiB used of 7.8 GiB (3%)
+  zRAM        zstd, 7.8 GiB device
+              256.0 MiB stored in 76.8 MiB of RAM, compressed 3.5:1
+  Governor    schedutil (intel_cpufreq driver)
+```
+
+| Command | Shows |
+|---|---|
+| `yaksha-fetch` | The mask and a system summary. `--no-logo` leaves out the mask |
+| `yaksha-ctl status` | Release, kernel, live mode, memory, zRAM and CPU governor |
+| `yaksha-ctl hw` | Processor, memory, disks and network interfaces |
+| `yaksha-ctl version` | Release, codename, build and Debian base |
+
+Both use the Yaksha colors in the terminal, and plain text in a pipe or when `NO_COLOR` is set. On any Linux machine with a C compiler, `make` builds them in `build/bin/`.
+
+---
+
 ## System Architecture
 
 ```text
  ┌──────────────────────────────────────────────────────────────────┐
  │  1. KERNEL                                                       │
- │     Mainline Linux 6.18 LTS  ·  custom -yaksha build  ·  x86_64  │
+ │     Linux 6.18.71 LTS  ·  custom -yaksha build  ·  x86_64        │
  └────────────────────────────────┬─────────────────────────────────┘
                                   ▼
  ┌──────────────────────────────────────────────────────────────────┐
  │  2. MINIMAL ROOTFS                                               │
  │     Debian base (debootstrap)  ·  systemd  ·  zRAM               │
  │     NetworkManager  ·  PipeWire  ·  developer toolkit            │
+ │     Native C tools: yaksha-fetch  ·  yaksha-ctl                  │
  └────────────────────────────────┬─────────────────────────────────┘
                                   ▼
  ┌──────────────────────────────────────────────────────────────────┐
- │  3. DUAL-SESSION DESKTOP                                         │
+ │  3. BLADE DESKTOP                                                │
  │                       LightDM login screen                       │
  │              ┌──────────────┴──────────────┐                     │
  │     ┌────────┴─────────┐          ┌────────┴─────────┐           │
@@ -119,68 +198,13 @@ The full specification, including the 16-color terminal palette, is in the [Desi
 
 | Layer | Technology |
 |---|---|
-| Kernel | Linux 6.18 LTS, built from the stable kernel tree |
-| Userland | Minimal Debian, bootstrapped with `debootstrap` |
+| Kernel | Linux 6.18.71 LTS, built from the stable kernel tree |
+| Userland | Minimal Debian 13, bootstrapped with `debootstrap` |
+| Native tools | C11, compiled inside the image |
 | Memory | zRAM compressed swap |
 | Display and login | LightDM with XFCE4 and i3wm sessions |
 | Audio and network | PipeWire, NetworkManager |
 | Image | `zstd` SquashFS in a hybrid BIOS + UEFI ISO |
-
----
-
-## Repository Structure
-
-```text
-yaksha-linux/
-├── .github/workflows/
-│   ├── build-kernel.yml                  # cloud kernel build
-│   └── build-iso.yml                     # cloud ISO build and boot test
-├── branding/
-│   ├── archive/                          # earlier looks, not in the ISO
-│   ├── ascii/
-│   │   └── yaksha-ascii.txt              # yaksha-fetch logo
-│   ├── banners/
-│   │   └── yaksha-github-banner.svg
-│   ├── icons/
-│   │   └── Yaksha-Icons/                 # SVG icon theme of both desktops
-│   ├── logos/
-│   │   ├── yaksha-logo-v1-mask.svg       # primary mark
-│   │   ├── yaksha-logo-v2-monogram.svg
-│   │   ├── yaksha-logo-v3-crest.svg
-│   │   └── yaksha-logo-mono-white.svg    # boot menu and login screen
-│   ├── wallpapers/
-│   │   ├── yaksha-blade.jpg              # default in both sessions
-│   │   ├── yaksha-obsidian-emblem.svg
-│   │   └── yaksha-dev-minimal.svg
-│   └── DESIGN_SYSTEM.md
-├── configs/
-│   ├── alacritty/  rofi/                 # terminal and launcher
-│   ├── i3/  picom/                       # i3wm session
-│   ├── xfce4/                            # XFCE4 session
-│   ├── gtk-3.0/  themes/                 # Yaksha-Obsidian theme
-│   ├── lightdm/                          # login screen
-│   ├── grub/                             # boot menu
-│   └── system/                           # os-release, package sources, zRAM, yaksha-menu
-├── docs/
-│   ├── ARCHITECTURE.md                   # how the system is built and boots
-│   └── NAME_ARCHIVE.md
-├── kernel/
-│   └── yaksha.config                     # kernel configuration fragment
-├── scripts/
-│   ├── 00-setup-host.sh
-│   ├── 01-build-kernel.sh
-│   ├── 02-build-rootfs.sh
-│   ├── 03-build-iso.sh
-│   └── 04-test-iso.sh
-├── src/
-│   ├── common/                           # shared code of both tools
-│   ├── yaksha-ctl/                       # system status and hardware
-│   └── yaksha-fetch/                     # system summary with the mask
-├── .gitignore
-├── LICENSE
-├── Makefile                              # builds the native tools
-└── README.md
-```
 
 The [architecture document](./docs/ARCHITECTURE.md) describes the full pipeline.
 
@@ -193,10 +217,14 @@ The [architecture document](./docs/ARCHITECTURE.md) describes the full pipeline.
 
 ### 1. Build the ISO
 
-**On GitHub Actions.** This works from any computer. Open the **Actions** tab and run two workflows, one after the other:
+**In the cloud, with GitHub Actions.** This works from any computer. In your fork, open the **Actions** tab and run two workflows, one after the other:
 
-1. **Build kernel** produces the artifact `yaksha-kernel-x86_64`. It is kept for 90 days, so you rarely need to repeat this step.
-2. **Build ISO** takes the latest kernel, builds the system, tests it in a virtual machine and produces the artifact `yaksha-linux-iso-x86_64`. Unpack the downloaded ZIP file to get the ISO and its checksum.
+| | Workflow | Result |
+|:---:|---|---|
+| 1 | [**Build kernel**](./.github/workflows/build-kernel.yml) | Artifact `yaksha-kernel-x86_64`. It is kept for 90 days, so you rarely need to repeat this step |
+| 2 | [**Build ISO**](./.github/workflows/build-iso.yml) | Artifact `yaksha-linux-iso-x86_64`, once the ISO has passed its boot tests in a virtual machine |
+
+Unpack the downloaded ZIP file to get the ISO and its checksum.
 
 **On an `x86_64` Debian or Ubuntu host.** Run the scripts in order. Step 2 needs `sudo`.
 
@@ -221,21 +249,80 @@ The [architecture document](./docs/ARCHITECTURE.md) describes the full pipeline.
 
 ### 3. Boot
 
-Turn Secure Boot off in the firmware settings, because the kernel is not signed. Restart, open your firmware's boot menu, choose the USB drive, and pick **XFCE4** or **i3wm** in the session menu at the top right of the login screen.
+1. **Turn Secure Boot off** in the firmware settings, because the kernel is not signed.
+2. Restart, open your firmware's boot menu and choose the USB drive.
+3. Pick **XFCE4** or **i3wm** in the session menu at the top right of the login screen.
+4. Log in as `yaksha` with the password `yaksha`.
 
-Log in as `yaksha` with the password `yaksha`. This is a live system: files you save in it are lost at shutdown.
+This is a live system: files you save in it are lost at shutdown.
 
-In both sessions, `Super+Enter` opens a terminal and `Super+D` the launcher. `Super+Q` opens quick settings, `Super+Shift+E` the power screen, and `Super+/` a list of all shortcuts.
+| Shortcut | Opens |
+|---|---|
+| `Super+Enter` | Terminal |
+| `Super+D` | Launcher |
+| `Super+Q` | Quick settings |
+| `Super+Shift+E` | Power screen |
+| `Super+/` | List of all shortcuts |
+
+---
+
+## Repository Structure
+
+```text
+yaksha-linux/
+├── .github/workflows/
+│   ├── build-kernel.yml                  # cloud kernel build
+│   └── build-iso.yml                     # cloud ISO build and boot test
+├── branding/
+│   ├── archive/                          # earlier looks, not in the ISO
+│   ├── ascii/                            # the yaksha-fetch mask
+│   ├── banners/                          # animated README banner
+│   ├── icons/
+│   │   └── Yaksha-Icons/                 # SVG icon theme of both desktops
+│   ├── logos/                            # mask, monogram, crest, mono white
+│   ├── screenshots/                      # boot menu, login, desktop
+│   ├── wallpapers/                       # Blade and two alternatives
+│   └── DESIGN_SYSTEM.md
+├── configs/
+│   ├── alacritty/  rofi/                 # terminal and launcher
+│   ├── i3/  picom/                       # i3wm session
+│   ├── xfce4/                            # XFCE4 session
+│   ├── gtk-3.0/  themes/                 # Yaksha-Obsidian theme
+│   ├── lightdm/                          # login screen
+│   ├── grub/                             # boot menu
+│   └── system/                           # os-release, package sources, zRAM, yaksha-menu
+├── docs/
+│   ├── archive/                          # earlier README and banner
+│   ├── ARCHITECTURE.md                   # how the system is built and boots
+│   └── NAME_ARCHIVE.md
+├── kernel/
+│   └── yaksha.config                     # kernel configuration fragment
+├── scripts/
+│   ├── 00-setup-host.sh
+│   ├── 01-build-kernel.sh
+│   ├── 02-build-rootfs.sh
+│   ├── 03-build-iso.sh
+│   └── 04-test-iso.sh
+├── src/
+│   ├── common/                           # shared code of both tools
+│   ├── yaksha-ctl/                       # system status and hardware
+│   └── yaksha-fetch/                     # system summary with the mask
+├── LICENSE
+├── Makefile                              # builds the native tools
+└── README.md
+```
 
 ---
 
 ## Development Roadmap
 
-- [x] **Phase 0: Identity.** Logos, banner, wallpapers, terminal art, design system
-- [x] **Phase 1: Kernel.** Build host setup and the custom Linux 6.18 LTS `-yaksha` kernel
-- [x] **Phase 2: Root filesystem.** Minimal Debian base, zRAM, networking, audio, developer toolkit, native `yaksha-fetch` and `yaksha-ctl`
-- [x] **Phase 3: Desktop.** LightDM, themed XFCE4 and i3wm sessions, Rofi, Alacritty
-- [ ] **Phase 4: Live ISO.** SquashFS image and hybrid BIOS + UEFI ISO (done), boot splash, first public release
+| Phase | Scope | Status |
+|---|---|:---:|
+| **0. Brand identity** | Logos, banner, wallpapers, terminal art, design system | ✅ Done |
+| **1. Kernel** | Build host setup and the custom `6.18.71-yaksha` kernel, built in the cloud | ✅ Done |
+| **2. Native system** | Minimal Debian base, zRAM, networking, audio, developer toolkit, `yaksha-fetch` and `yaksha-ctl` in C | 🧪 In testing |
+| **3. Blade desktop and ISO** | LightDM, XFCE4 and i3wm in the Blade look, `Yaksha-Icons`, hybrid BIOS + UEFI Live-USB image | 🧪 In testing |
+| **4. Themes and polish** | Release codenames, each with its own theme. Boot splash and the first public release | Planned |
 
 ---
 

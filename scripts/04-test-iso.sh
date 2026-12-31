@@ -29,6 +29,9 @@ readonly OVMF_CODE=/usr/share/OVMF/OVMF_CODE_4M.fd
 readonly OVMF_VARS=/usr/share/OVMF/OVMF_VARS_4M.fd
 readonly LIVE_USER=yaksha
 readonly LIVE_PASSWORD=yaksha
+# Bash sends this code with every prompt, when it is ready for the next line. It
+# stays the same when the prompt in configs/system/bashrc gets another look.
+readonly PROMPT=$'\e\\[\\?2004h'
 
 VM_PID=""
 WORK_DIR=""
@@ -65,7 +68,7 @@ check_inputs() {
 # ---------------------------------------------------------------------------
 
 check_system() {
-    local entry=$1 release=$2
+    local entry=$1 release=$2 service
     # Kernel messages would end up in the middle of the output.
     dmesg --console-off
     # Wait for the end of the boot, and name the services that failed, if any.
@@ -78,7 +81,10 @@ check_system() {
         toram) [[ $(findmnt -n -o FSTYPE /run/live/medium) == tmpfs ]] ;;
     esac
 
-    systemctl is-active NetworkManager lightdm zramswap
+    # One at a time: for a list, is-active is content with a single active service.
+    for service in NetworkManager lightdm zramswap; do
+        systemctl is-active "${service}"
+    done
     [[ $(swapon --noheadings --show=NAME) == /dev/zram0 ]]
     nm-online --quiet --timeout=30
 
@@ -290,7 +296,7 @@ main() {
     wait_for 60 "Password prompt" 'Password:'
     type_line "${LIVE_PASSWORD}"
     wait_for 60 "Shell with the yaksha-fetch banner" "Kernel.*${RELEASE//./\\.}"
-    wait_for 60 "Shell prompt" "${LIVE_USER}@yaksha:~[$]"
+    wait_for 60 "Shell prompt" "${PROMPT}"
 
     run_check check_system "${ENTRY}" "${RELEASE}"
     screenshot 2-login-screen
