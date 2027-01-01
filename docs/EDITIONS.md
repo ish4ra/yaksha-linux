@@ -2,7 +2,7 @@
 
 Yaksha Linux is planned as a family of six editions. Each one has its own codename, colors and purpose, and the Linux base that suits that purpose best. The Yaksha identity and a custom `-yaksha` kernel connect them.
 
-**Only Agni exists today.** The other five are plans: there is nothing to download yet, they have no release dates, and their details may change.
+**Only Agni exists today**, and you can [download it as a pre-release](https://github.com/ish4ra/yaksha-linux/releases). The other five are plans: there is nothing to download yet, they have no release dates, and their details may change.
 
 | Edition | Purpose | Base | Colors | Status |
 |---|---|---|---|:---:|
@@ -10,7 +10,7 @@ Yaksha Linux is planned as a family of six editions. Each one has its own codena
 | [**Asura**](#asura) | Security and auditing | Kali Rolling | Pitch-Black, Ash Silver | Planned |
 | [**Gara**](#gara) | Extreme privacy, zero-trace | Hardened minimal Debian 13 | Obsidian, Ice White, Frost Silver | Planned |
 | [**Naga**](#naga) | Developers and AI forge | Ubuntu 26.04 LTS, without Snap | Toxic Green, Venom Black | Planned |
-| [**Vidyut**](#vidyut) | High-speed rolling and gaming | Arch Linux | Electric Blue, Lightning Cyan, Midnight | Planned |
+| [**Ravana**](#ravana) | High-speed rolling and gaming | Arch Linux | Electric Blue, Lightning Cyan, Midnight | Planned |
 | [**Maya**](#maya) | Featherweight minimalist | Void Linux | Phantom Purple, Deep Void | Planned |
 
 ---
@@ -78,9 +78,9 @@ A workstation that is ready to write, build and run code from the first boot.
 | **Tools** | Neovim as an IDE, local AI and CUDA tooling |
 | **Focus** | Software engineering, containers, local AI |
 
-## Vidyut
+## Ravana
 
-**High-speed rolling and gaming · Planned** · *Vidyut* (विद्युत्) is Sanskrit for "lightning".
+**High-speed rolling and gaming · Planned** · *Ravana* (රාවණ) is the legendary king of Lanka from the Yaksha clan, renowned for his power and mastery.
 
 The newest software as soon as it is ready, for gamers and power users who want speed.
 

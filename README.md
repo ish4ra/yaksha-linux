@@ -3,6 +3,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/ish4ra/yaksha-linux/releases"><img src="https://img.shields.io/badge/Pre--release-0.1.0%20(Agni)-E11D48?style=for-the-badge&labelColor=111118" alt="Pre-release: 0.1.0 (Agni)"></a>
+  <br>
   <img src="https://img.shields.io/badge/Kernel-6.18.71%20LTS-E11D48?style=for-the-badge&labelColor=111118&logo=linux&logoColor=F5C451" alt="Kernel: 6.18.71 LTS">
   <img src="https://img.shields.io/badge/Code-Pure%20C%20%2B%20Shell-D4AF37?style=for-the-badge&labelColor=111118" alt="Code: Pure C + Shell">
   <img src="https://img.shields.io/badge/Desktop-XFCE4%20%2B%20i3wm-E11D48?style=for-the-badge&labelColor=111118" alt="Desktop: XFCE4 + i3wm">
@@ -34,8 +36,12 @@ In Sri Lankan tradition, the *Yaksha* is a fierce and powerful spirit, carved in
 - **Ready on first boot.** Networking, audio, a browser and a full developer toolkit, without a setup marathon.
 - **Yours to rebuild.** The whole system comes from readable scripts, from kernel configuration to bootable image.
 
+### [⬇ Download Yaksha Linux 0.1.0 (Agni)](https://github.com/ish4ra/yaksha-linux/releases)
+
+Live ISO for 64-bit PCs, 776 MiB. Then [flash it to a USB drive](#2-flash-it-to-a-usb-drive) and boot.
+
 > [!NOTE]
-> Yaksha Linux is in early development. The kernel is done. The live ISO builds in the cloud and is now in boot testing. There is no public release yet. See the [roadmap](#development-roadmap).
+> This is the first public pre-release, made for testing. It passed all four automated boot tests in a virtual machine, on BIOS and UEFI. See the [roadmap](#development-roadmap) for what comes next.
 
 ---
 
@@ -67,7 +73,7 @@ One family, six editions. Each pairs its own colors with the Linux base that sui
 | [**Asura**](./docs/EDITIONS.md#asura)<br>![Pitch Black and Ash Silver](https://img.shields.io/badge/Pitch%20Black-Ash%20Silver-B2B6BC?style=flat-square&labelColor=000000) | **Kali Rolling** | **Security professionals and researchers.** Auditing, network diagnostics and digital forensics on a light desktop. | Planned |
 | [**Gara**](./docs/EDITIONS.md#gara)<br>![Obsidian and Ice White](https://img.shields.io/badge/Obsidian-Ice%20White-E8F1F8?style=flat-square&labelColor=09090D) | **Hardened Minimal Debian** | **People who need privacy.** Runs only in RAM, sends traffic through Tor and is designed to leave no trace. | Planned |
 | [**Naga**](./docs/EDITIONS.md#naga)<br>![Toxic Green and Venom Black](https://img.shields.io/badge/Toxic%20Green-Venom%20Black-0A0F0A?style=flat-square&labelColor=3F8F12) | **Ubuntu&nbsp;26.04&nbsp;LTS**<br>Zero-Snap + Distrobox | **Developers and AI builders.** Containers, Neovim and local AI with CUDA, ready to code from the first boot. | Planned |
-| [**Vidyut**](./docs/EDITIONS.md#vidyut)<br>![Electric Blue and Lightning Cyan](https://img.shields.io/badge/Electric%20Blue-Lightning%20Cyan-67E8F9?style=flat-square&labelColor=1793D1) | **Arch Linux** | **Gamers and power users.** The newest kernel and packages, tuned for speed, with `pacman` and the AUR. | Planned |
+| [**Ravana**](./docs/EDITIONS.md#ravana)<br>![Electric Blue and Lightning Cyan](https://img.shields.io/badge/Electric%20Blue-Lightning%20Cyan-67E8F9?style=flat-square&labelColor=1793D1) | **Arch Linux** | **Gamers and power users.** The newest kernel and packages, tuned for speed, with `pacman` and the AUR. | Planned |
 | [**Maya**](./docs/EDITIONS.md#maya)<br>![Phantom Purple and Deep Void](https://img.shields.io/badge/Phantom%20Purple-Deep%20Void-120A1F?style=flat-square&labelColor=5B21B6) | **Void Linux**<br>`glibc` + `runit` | **Older hardware and minimalists.** A featherweight desktop without systemd that still runs everyday apps. | Planned |
 
 Kernels, tools and technical details are in [**Yaksha Linux Editions**](./docs/EDITIONS.md).
@@ -230,10 +236,20 @@ The [architecture document](./docs/ARCHITECTURE.md) describes the full pipeline.
 
 ## Build and Live-USB Quickstart
 
-> [!IMPORTANT]
-> There is no public release to download yet. Build the ISO yourself, on GitHub Actions or on a Linux host.
+### 1. Get the ISO
 
-### 1. Build the ISO
+**[Download Yaksha Linux 0.1.0 (Agni)](https://github.com/ish4ra/yaksha-linux/releases)**: open **Assets** and take `yaksha-linux-x86_64.iso` and `SHA256SUMS`. On Linux, check the download in the folder with both files:
+
+```bash
+sha256sum --check SHA256SUMS
+```
+
+Continue with [step 2](#2-flash-it-to-a-usb-drive), or build the ISO yourself:
+
+<details>
+<summary><b>Build it from source</b>, on GitHub Actions or on a Linux host</summary>
+
+<br>
 
 **In the cloud, with GitHub Actions.** This works from any computer. In your fork, open the **Actions** tab and run two workflows, one after the other:
 
@@ -253,6 +269,8 @@ Unpack the downloaded ZIP file to get the ISO and its checksum.
 | 2 | [`02-build-rootfs.sh`](./scripts/02-build-rootfs.sh) | Bootstrap Debian, install and theme both desktops, then compress the result |
 | 3 | [`03-build-iso.sh`](./scripts/03-build-iso.sh) | Assemble the hybrid ISO in `build/` |
 | 4 | [`04-test-iso.sh`](./scripts/04-test-iso.sh) | Optional: boot the ISO in a virtual machine and check the system |
+
+</details>
 
 ### 2. Flash it to a USB drive
 
@@ -313,6 +331,7 @@ yaksha-linux/
 │   ├── archive/                          # earlier README and banners
 │   ├── ARCHITECTURE.md                   # how the system is built and boots
 │   ├── EDITIONS.md                       # the six editions and their status
+│   ├── FUTURE_IDEAS.md                   # backlog for later releases
 │   └── NAME_ARCHIVE.md
 ├── kernel/
 │   └── yaksha.config                     # kernel configuration fragment
@@ -339,10 +358,11 @@ yaksha-linux/
 |---|---|:---:|
 | **0. Brand identity** | Logos, banner, wallpapers, terminal art, design system | ✅ Done |
 | **1. Kernel** | Build host setup and the custom `6.18.71-yaksha` kernel, built in the cloud | ✅ Done |
-| **2. Native system** | Minimal Debian base, zRAM, networking, audio, developer toolkit, `yaksha-fetch` and `yaksha-ctl` in C | 🧪 In testing |
-| **3. Blade desktop and ISO** | LightDM, XFCE4 and i3wm in the Blade look, `Yaksha-Icons`, hybrid BIOS + UEFI Live-USB image | 🧪 In testing |
-| **4. Themes and polish** | Boot splash and the first public release, `0.1.0 (Agni)` | Planned |
-| **5. Editions** | Asura, Gara, Naga, Vidyut and Maya, each with its own theme. See [Editions](./docs/EDITIONS.md) | Planned |
+| **2. Native system** | Minimal Debian base, zRAM, networking, audio, developer toolkit, `yaksha-fetch` and `yaksha-ctl` in C | ✅ Done |
+| **3. Blade desktop and ISO** | LightDM, XFCE4 and i3wm in the Blade look, `Yaksha-Icons`, hybrid BIOS + UEFI Live-USB image, built in the cloud and through all four boot tests | ✅ Done |
+| **4. First public release** | [`0.1.0 (Agni)`](https://github.com/ish4ra/yaksha-linux/releases), published as a pre-release | ✅ Done |
+| **5. Agni improvements** | Boot splash, disk installer, Live-USB persistence and Bluetooth. See [Future Ideas](./docs/FUTURE_IDEAS.md) | Planned |
+| **6. Editions** | Asura, Gara, Naga, Ravana and Maya, each with its own theme. See [Editions](./docs/EDITIONS.md) | Planned |
 
 ---
 

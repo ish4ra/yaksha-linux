@@ -65,7 +65,7 @@ Nothing here has been checked for trademarks, existing projects or domain availa
 
 ## Reserved Edition Codename Backups
 
-Runner-up codenames for the [Yaksha Linux editions](./EDITIONS.md), kept for future editions and releases. The chosen six are Agni, Asura, Gara, Naga, Vidyut and Maya.
+Runner-up codenames for the [Yaksha Linux editions](./EDITIONS.md), kept for future editions and releases. The chosen six are Agni, Asura, Gara, Naga, Ravana and Maya.
 
 - Vesamuni
 - Suniyam
@@ -89,3 +89,4 @@ Runner-up codenames for the [Yaksha Linux editions](./EDITIONS.md), kept for fut
 - Kavacha
 - Bahirawa
 - Oddisa
+- Vidyut

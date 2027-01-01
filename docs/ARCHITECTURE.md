@@ -2,7 +2,7 @@
 
 This document describes how Yaksha Linux is built and how it boots. The [README](../README.md) covers what the system is for, and the [Design System](../branding/DESIGN_SYSTEM.md) covers how it looks.
 
-**Status:** The whole pipeline is implemented, from the kernel to the live ISO. The kernel is done. The ISO builds in the cloud and boots to a login, but has not passed all boot tests yet. The boot splash and the first public release are still open.
+**Status:** The whole pipeline is implemented, from the kernel to the live ISO. The ISO builds in the cloud, passes all four boot tests, and is published as the pre-release [Yaksha Linux 0.1.0 (Agni)](https://github.com/ish4ra/yaksha-linux/releases). The boot splash is still open.
 
 ## Contents
 
@@ -328,6 +328,7 @@ yaksha-linux/
 │   ├── archive/               # earlier README and banners
 │   ├── ARCHITECTURE.md
 │   ├── EDITIONS.md
+│   ├── FUTURE_IDEAS.md
 │   └── NAME_ARCHIVE.md
 ├── kernel/
 │   └── yaksha.config          # kernel configuration fragment
