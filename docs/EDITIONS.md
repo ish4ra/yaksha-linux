@@ -11,7 +11,7 @@ Yaksha Linux is planned as a family of six editions. Each one has its own codena
 | [**Gara**](#gara) | Extreme privacy, zero-trace | Hardened minimal Debian 13 | Obsidian, Ice White, Frost Silver | Planned |
 | [**Naga**](#naga) | Developers and AI forge | Ubuntu 26.04 LTS, without Snap | Toxic Green, Venom Black | Planned |
 | [**Ravana**](#ravana) | High-speed rolling and gaming | Arch Linux | Electric Blue, Lightning Cyan, Midnight | Planned |
-| [**Maya**](#maya) | Featherweight minimalist | Void Linux | Phantom Purple, Deep Void | Planned |
+| [**Kuweni**](#kuweni) | Featherweight minimalist, old-PC revival | Void Linux | Phantom Purple, Deep Void | Planned |
 
 ---
 
@@ -92,9 +92,9 @@ The newest software as soon as it is ready, for gamers and power users who want 
 | **Packages** | `pacman` and the AUR |
 | **Focus** | Bleeding-edge speed, gaming, performance |
 
-## Maya
+## Kuweni
 
-**Featherweight minimalist · Planned** · *Maya* (माया) is Sanskrit for "illusion".
+**Featherweight minimalist and old-PC revival · Planned** · *Kuweni* (කුවේණි) is the legendary Yaksha queen of Lanka.
 
 A clean, minimalist desktop without systemd, for older hardware and for minimalists.
 
@@ -105,7 +105,7 @@ A clean, minimalist desktop without systemd, for older hardware and for minimali
 | **Kernel** | Ultra-slim `-yaksha` build |
 | **Memory** | Target: less than 200 MB of RAM in use |
 | **Compatibility** | Runs ordinary desktop programs, thanks to `glibc` |
-| **Focus** | Older hardware, minimalism |
+| **Focus** | Reviving old PCs, minimalism |
 
 ---
 

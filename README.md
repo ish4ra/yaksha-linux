@@ -74,7 +74,7 @@ One family, six editions. Each pairs its own colors with the Linux base that sui
 | [**Gara**](./docs/EDITIONS.md#gara)<br>![Obsidian and Ice White](https://img.shields.io/badge/Obsidian-Ice%20White-E8F1F8?style=flat-square&labelColor=09090D) | **Hardened Minimal Debian** | **People who need privacy.** Runs only in RAM, sends traffic through Tor and is designed to leave no trace. | Planned |
 | [**Naga**](./docs/EDITIONS.md#naga)<br>![Toxic Green and Venom Black](https://img.shields.io/badge/Toxic%20Green-Venom%20Black-0A0F0A?style=flat-square&labelColor=3F8F12) | **Ubuntu&nbsp;26.04&nbsp;LTS**<br>Zero-Snap + Distrobox | **Developers and AI builders.** Containers, Neovim and local AI with CUDA, ready to code from the first boot. | Planned |
 | [**Ravana**](./docs/EDITIONS.md#ravana)<br>![Electric Blue and Lightning Cyan](https://img.shields.io/badge/Electric%20Blue-Lightning%20Cyan-67E8F9?style=flat-square&labelColor=1793D1) | **Arch Linux** | **Gamers and power users.** The newest kernel and packages, tuned for speed, with `pacman` and the AUR. | Planned |
-| [**Maya**](./docs/EDITIONS.md#maya)<br>![Phantom Purple and Deep Void](https://img.shields.io/badge/Phantom%20Purple-Deep%20Void-120A1F?style=flat-square&labelColor=5B21B6) | **Void Linux**<br>`glibc` + `runit` | **Older hardware and minimalists.** A featherweight desktop without systemd that still runs everyday apps. | Planned |
+| [**Kuweni**](./docs/EDITIONS.md#kuweni)<br>![Phantom Purple and Deep Void](https://img.shields.io/badge/Phantom%20Purple-Deep%20Void-120A1F?style=flat-square&labelColor=5B21B6) | **Void Linux**<br>`glibc` + `runit` | **Minimalists and old PCs that deserve a second life.** A featherweight desktop without systemd that still runs everyday apps. | Planned |
 
 Kernels, tools and technical details are in [**Yaksha Linux Editions**](./docs/EDITIONS.md).
 
@@ -362,7 +362,7 @@ yaksha-linux/
 | **3. Blade desktop and ISO** | LightDM, XFCE4 and i3wm in the Blade look, `Yaksha-Icons`, hybrid BIOS + UEFI Live-USB image, built in the cloud and through all four boot tests | ✅ Done |
 | **4. First public release** | [`0.1.0 (Agni)`](https://github.com/ish4ra/yaksha-linux/releases), published as a pre-release | ✅ Done |
 | **5. Agni improvements** | Boot splash, disk installer, Live-USB persistence and Bluetooth. See [Future Ideas](./docs/FUTURE_IDEAS.md) | Planned |
-| **6. Editions** | Asura, Gara, Naga, Ravana and Maya, each with its own theme. See [Editions](./docs/EDITIONS.md) | Planned |
+| **6. Editions** | Asura, Gara, Naga, Ravana and Kuweni, each with its own theme. See [Editions](./docs/EDITIONS.md) | Planned |
 
 ---
 
